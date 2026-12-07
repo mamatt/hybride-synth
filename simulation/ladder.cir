@@ -1,0 +1,56 @@
+* ETAPE 2 - B. Ladder 4 etages (transistors MMBT3904) + convertisseur expo + 8 queues repliques
+* Etage n : 2 suiveurs d'emetteur (Qna,Qnb) + condensateur Cs entre les emetteurs + queue de courant par emetteur.
+* Mode commun du ladder place a +3 V (les queues doivent rester au-dessus du noeud E ~ -0,5 V).
+* Resonance : retour comportemental k*(A4-B4) vers l'entree (en vrai : OTA B du LM13700, voir vca.cir).
+.include models.inc
+.param Cs=47n
+Vp vp 0 12
+Vn vn 0 -12
+* --- convertisseur expo (identique a expo.cir) ---
+Rref vp c1 10Meg
+Q1 c1 0 e Q3904
+Eopa oa 0 0 c1 2e5
+Rpa oa ob 1k
+Cpa ob 0 15.9u
+Eob oc 0 ob 0 1
+Rout oc e 50
+Cf c1 e 1n
+Vcv cv 0 2.0
+R1 cv d 2.4k
+R2 d 0 100
+Ebuf tbx 0 d 0 1
+Rbuf tbx tb 100
+* --- entree differentielle + retour de resonance ---
+Vin vin 0 dc 0 ac 1
+Vk k 0 0
+Ba0 a0 0 V = 3 + 0.5*(V(vin) - V(k)*(V(a4)-V(b4)))
+Bb0 b0 0 V = 3 - 0.5*(V(vin) - V(k)*(V(a4)-V(b4)))
+* --- 4 etages ---
+Q1a vp a0 a1 Q3904
+Q1b vp b0 b1 Q3904
+C1s a1 b1 {Cs}
+QT1a a1 tb e Q3904
+QT1b b1 tb e Q3904
+Q2a vp a1 a2 Q3904
+Q2b vp b1 b2 Q3904
+C2s a2 b2 {Cs}
+QT2a a2 tb e Q3904
+QT2b b2 tb e Q3904
+Q3a vp a2 a3 Q3904
+Q3b vp b2 b3 Q3904
+C3s a3 b3 {Cs}
+QT3a a3 tb e Q3904
+QT3b b3 tb e Q3904
+Q4a vp a3 a4 Q3904
+Q4b vp b3 b4 Q3904
+C4s a4 b4 {Cs}
+QT4a a4 tb e Q3904
+QT4b b4 tb e Q3904
+.control
+set noaskquit
+op
+print v(e) v(a1) v(a2) v(a3) v(a4) v(tb)
+print @qt1a[ic] @qt2a[ic] @qt3a[ic] @qt4a[ic]
+print @qt1a[vce] @qt4a[vce]
+.endc
+.end

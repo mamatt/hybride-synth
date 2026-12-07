@@ -1,0 +1,97 @@
+ERC report (2026-12-07T20:59:56, Encoding UTF8)
+Report includes: Warnings
+
+***** Sheet /
+[lib_symbol_mismatch]: Le symbole 'USB_C_Receptacle_USB2.0_16P' ne correspond pas à la copie en librairie 'Connector'
+    ; warning
+    @(1100 mils, 1900 mils): Symbole J1 [USB_C_Receptacle_USB2.0_16P]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(3800 mils, 5100 mils): Symbole Q2 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'Thermistor_NTC' ne correspond pas à la copie en librairie 'Device'
+    ; warning
+    @(800 mils, 8300 mils): Symbole RT1 [Thermistor_NTC]
+[lib_symbol_mismatch]: Le symbole 'R_Potentiometer' ne correspond pas à la copie en librairie 'Device'
+    ; warning
+    @(1500 mils, 5100 mils): Symbole RV1 [R_Potentiometer]
+[lib_symbol_mismatch]: Le symbole 'R_Potentiometer' ne correspond pas à la copie en librairie 'Device'
+    ; warning
+    @(3500 mils, 5100 mils): Symbole RV2 [R_Potentiometer]
+[lib_symbol_mismatch]: Le symbole 'R_Potentiometer' ne correspond pas à la copie en librairie 'Device'
+    ; warning
+    @(5400 mils, 5100 mils): Symbole RV3 [R_Potentiometer]
+[lib_symbol_mismatch]: Le symbole 'R_Potentiometer' ne correspond pas à la copie en librairie 'Device'
+    ; warning
+    @(7300 mils, 5100 mils): Symbole RV4 [R_Potentiometer]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(1500 mils, 4600 mils): Symbole Q4 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(1500 mils, 7100 mils): Symbole Q12 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(2500 mils, 4600 mils): Symbole Q5 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(2500 mils, 7100 mils): Symbole Q13 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(3500 mils, 4600 mils): Symbole Q6 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(3800 mils, 7100 mils): Symbole Q14 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(4500 mils, 4600 mils): Symbole Q7 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(4800 mils, 7100 mils): Symbole Q15 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(5500 mils, 4600 mils): Symbole Q8 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(5900 mils, 2000 mils): Symbole Q3 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(6200 mils, 7100 mils): Symbole Q16 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(6600 mils, 4600 mils): Symbole Q9 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(7200 mils, 7100 mils): Symbole Q17 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(7600 mils, 4600 mils): Symbole Q10 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(8500 mils, 7100 mils): Symbole Q18 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(8600 mils, 4600 mils): Symbole Q11 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'MMBT3904' ne correspond pas à la copie en librairie 'Transistor_BJT'
+    ; warning
+    @(9500 mils, 7100 mils): Symbole Q19 [MMBT3904]
+[lib_symbol_mismatch]: Le symbole 'R_Potentiometer' ne correspond pas à la copie en librairie 'Device'
+    ; warning
+    @(1200 mils, 7400 mils): Symbole RV5 [R_Potentiometer]
+
+***** Sheet /Alimentation/
+
+***** Sheet /MCU_UI/
+
+***** Sheet /Expo_Ladder/
+
+***** Sheet /Sortie_VCA/
+
+***** Sheet /Commande_Iabc/
+
+ ** ERC messages: 25  Errors 0  Warnings 25
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

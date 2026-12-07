@@ -1,0 +1,4 @@
+# Sauvegardes et artefacts
+kicad/.history/
+__pycache__/
+*.pyc

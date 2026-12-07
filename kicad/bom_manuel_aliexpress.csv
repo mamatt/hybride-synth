@@ -1,0 +1,25 @@
+Article,Designator,Quantite,Footprint
+100u 16V,"C1,C5",2,CP_Radial_D6.3mm_P2.50mm
+10k lin Cutoff,RV1,1,Potentiometer_Alps_RK09K_Single_Vertical
+10k lin Forme d onde (Macro),RV4,1,Potentiometer_Alps_RK09K_Single_Vertical
+10k lin Mix OSC1/OSC2,RV3,1,Potentiometer_Alps_RK09K_Single_Vertical
+10k lin Resonance,RV2,1,Potentiometer_Alps_RK09K_Single_Vertical
+10k log Volume,RV5,1,Potentiometer_Alps_RK09K_Single_Vertical
+1N5819,D1,1,D_DO-41_SOD81_P10.16mm_Horizontal
+47n film,"C27,C28,C29,C30",4,C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2
+47u 25V,"C9,C12",2,CP_Radial_D6.3mm_P2.50mm
+DC-DC module,J2,1,PinSocket_1x05_P2.54mm_Vertical
+DevKit J1,J3,1,PinSocket_1x22_P2.54mm_Vertical
+DevKit J3,J4,1,PinSocket_1x22_P2.54mm_Vertical
+Extension,J5,1,PinHeader_1x08_P2.54mm_Vertical
+Ferrite,"FB1,FB2,FB3",3,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+Jack 6.35 mono,J11,1,Jack_6.35mm_Neutrik_NMJ4HHD2_Horizontal
+LM13700N,U6,1,DIP-16_W7.62mm_Socket
+MCP4728 in,J7,1,PinSocket_1x06_P2.54mm_Vertical
+MCP4728 out,J8,1,PinSocket_1x04_P2.54mm_Vertical
+NTC 10k,RT1,1,PinHeader_1x02_P2.54mm_Vertical
+OLED,J6,1,PinHeader_1x04_P2.54mm_Vertical
+PCM5102A in,J9,1,PinSocket_1x06_P2.54mm_Vertical
+PCM5102A out,J10,1,PinSocket_1x03_P2.54mm_Vertical
+PTC 0.5-0.75A,F1,1,C_Disc_D5.0mm_W2.5mm_P5.00mm
+USB-C (USB 2.0),J1,1,USB_C_Receptacle_HRO_TYPE-C-31-M-12

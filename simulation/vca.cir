@@ -1,0 +1,36 @@
+* ETAPE 2 - C. VCA a OTA (modele comportemental de LM13700) + chaine de commande Iabc (v2)
+* ATTENTION : l'OTA est un modele ideal I = Iabc*tanh(Vd/2VT). Hypothese : la broche Iabc est a V- + 1,4 V
+* (a valider avec le modele officiel du LM13700). AOP de commande = LM358 (sortie basse jusqu'a ~V-+0,02 V).
+* Chaine : DAC (0..4,096 V) -> AOP non inverseur G=3 dont la reference Vr = -V-/2 (AOP inverseur) -> Rs -> broche Iabc.
+* Resultat : Vo - V- = 3*Vdac, independant des rails (Vo = 3*Vdac - 2*Vr, Vr = -0,5*V-).
+.param Vplus=12 Vminus=-12 Vdac=2.0 Rf=20k Rg=10k Rs=22k Rdiv1=9.9k Rdiv2=100 RL=10k Rin2=20k Rfb2=10k
+Vp vp 0 {Vplus}
+Vn vn 0 {Vminus}
+* (Vminus parametrable)
+.ic v(inm)=1 v(inm2)=0
+* AOP inverseur : Vr = -(Rfb2/Rin2)*V(-12V)
+Boa2 vr 0 V = max(V(vn)+0.02, min(V(vp)-1.5, 1e5*(0-V(inm2))))
+Rin2a vn inm2 {Rin2}
+Rfb2a vr inm2 {Rfb2}
+Vdac_s dac 0 {Vdac}
+* AOP non inverseur G=1+Rf/Rg, rappel de Rg vers Vr
+Boa1 vo 0 V = max(V(vn)+0.02, min(V(vp)-1.5, 1e5*(V(dac)-V(inm))))
+Rf1 vo inm {Rf}
+Rg1 inm vr {Rg}
+* courant dans la broche Iabc (zero si Vo < V- + 1,4 V)
+Biabc 0 iabc_n I = max(0,(V(vo)-(V(vn)+1.4))/{Rs})
+Riabc_n iabc_n 0 1
+Bmeas ia 0 V = V(iabc_n)
+* signal audio : 1 V pk par defaut ; diviseur 1/100 vers l'entree differentielle de l'OTA
+Vaud aud 0 dc 0 ac 1 sin(0 1 1k)
+Rd1 aud d {Rdiv1}
+Rd2 d 0 {Rdiv2}
+* OTA : Iout = Iabc*tanh(Vd/(2*VT)), VT = 25,85 mV ; sortie transformee en tension par RL (tampon ideal)
+Bota 0 outn I = V(ia)*tanh(V(d)/0.0517)
+Rl outn 0 {RL}
+.control
+set noaskquit
+op
+print v(vo) v(vr) v(ia)
+.endc
+.end

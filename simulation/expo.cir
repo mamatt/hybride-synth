@@ -1,0 +1,39 @@
+* ETAPE 2 - A. Convertisseur exponentiel + courant de queue du ladder
+* Q1 = reference (base a 0 V, collecteur tenu a 0 V par l'AOP A1 via Rref).
+* QT = transistor de queue : I = Iref*exp(Vcv_s/VT). Les 8 queues du ladder sont des repliques de QT.
+.include models.inc
+Vp vp 0 12
+Vn vn 0 -12
+Rref vp c1 10Meg
+Q1 c1 0 e Q3904
+* AOP A1 comportemental : gain 2e5, pole 10 Hz, sortie 50 ohm, vers le noeud E (emetteurs communs)
+Eopa oa 0 0 c1 2e5
+Rpa oa ob 1k
+Cpa ob 0 15.9u
+Eob oc 0 ob 0 1
+Rout oc e 50
+Cf c1 e 1n
+* CV du MCP4728 (0..4,096 V) -> diviseur 2,4k/100 -> tampon A2 -> bases des queues
+Vcv cv 0 0
+R1 cv d 2.4k
+R2 d 0 100
+Ebuf tbx 0 d 0 1
+Rbuf tbx tb 100
+QT col tb e Q3904
+Vsense col 0 1.0
+.control
+set noaskquit
+option temp=15
+dc Vcv 0 4.096 0.064
+wrdata expo_15.txt i(Vsense) v(e)
+option temp=27
+dc Vcv 0 4.096 0.064
+wrdata expo_27.txt i(Vsense) v(e)
+option temp=35
+dc Vcv 0 4.096 0.064
+wrdata expo_35.txt i(Vsense) v(e)
+option temp=45
+dc Vcv 0 4.096 0.064
+wrdata expo_45.txt i(Vsense) v(e)
+.endc
+.end

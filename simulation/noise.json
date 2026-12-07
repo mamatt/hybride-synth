@@ -1,0 +1,14 @@
+{
+ "cv2.5_k0": {
+  "onoise_total": 4.329899e-07,
+  "inoise_total": 4.00153e-05
+ },
+ "cv3.5_k0": {
+  "onoise_total": 4.17163e-07,
+  "inoise_total": 9.069682e-07
+ },
+ "cv3.5_k3": {
+  "onoise_total": 5.873704e-07,
+  "inoise_total": 9.446702e-07
+ }
+}
