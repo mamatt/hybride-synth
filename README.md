@@ -45,11 +45,12 @@ Chaque document est autonome et contient un **prompt de reprise** en fin de fich
 └── simulation/  Netlists ngspice de l'Étape 2 et résultats
 ```
 
-## État actuel (07/12/2026)
+## État actuel (11/12/2026)
 
-- **Étapes 1 à 4 faites.** Le PCB est **placé mais non routé**.
-- ERC : 0 erreur (25 avertissements `lib_symbol_mismatch`, attendus — symboles custom).
-- DRC : 240 violations = 327 pads non connectés (normal, aucune piste tracée) + avertissements de sérigraphie (cosmétique).
-- Prochaines étapes : ouvrir en KiCad 10 → corriger empreintes/pinouts avec les modules reçus → **router** → Gerber/BOM/CPL → **firmware (Étape 5)**.
+- **Étapes 1 à 4 faites.** Le PCB est **placé et auto-routé** (VCF regroupé en bloc compact) ; il reste **~37 liaisons ouvertes** (surtout dans le bloc VCF) + des violations d'isolement à corriger à la main.
+- Détails dans la **section 11** de [`etape4.md`](synthe_hybride_etape4.md) : retour ERC/DRC de KiCad 10 (25 avertissements de version de symboles seulement), autoroutage Freerouting en deux temps (nets sensibles d'abord, couche arrière, sans via).
+- DRC post-routage (`kicad/DRC.rpt`, 11/12) : 164 violations = 37 pads non connectés (attendus) + ~127 écarts d'isolement à nettoyer.
+- Variantes de routage dans `kicad/variantes/` (libre : 25 liaisons, placée non routée : 348).
+- Prochaines étapes : finir le routage du bloc VCF à la main dans KiCad 10 → nettoyer le DRC → remplir les plans de masse → corriger empreintes/pinouts avec les modules reçus → Gerber/BOM/CPL → **firmware (Étape 5)**.
 
 Voir [`AGENTS.md`](AGENTS.md) pour l'analyse complète du projet, les risques par priorité et les contraintes à respecter.
