@@ -1,3 +1,4 @@
+import re
 # ---------------- PLACEMENT (coordonnees carte, vue de FACE, origine en haut a gauche) ----------------
 # Face avant (couche Top) : potentiometres + embase OLED. Face arriere (couche Bottom) : tout le reste.
 import math
@@ -7,7 +8,11 @@ def bbox(fp):
     box=fp.GetBoundingBox(False,False)
     return (mm(box.GetX())-OX,mm(box.GetY())-OY,mm(box.GetRight())-OX,mm(box.GetBottom())-OY)
 def is_tht(fp): return any(pd.GetAttribute()==pcbnew.PAD_ATTRIB_PTH for pd in fp.Pads())
-OCC=[]   # (x0,y0,x1,y1,side) side: 'F','B' ou 'FB'
+OCC=[]   # (x0,y0,x1,y1,side)
+def occupy_pads(ref):
+    fp=FP[ref]
+    for pd in fp.Pads():
+        b=pd.GetBoundingBox(); OCC.append((mm(b.GetX())-OX,mm(b.GetY())-OY,mm(b.GetRight())-OX,mm(b.GetBottom())-OY,'FB',ref))
 def occupy(ref,side=None):
     fp=FP[ref]; b=bbox(fp)
     s=side or ('FB' if is_tht(fp) else ('B' if fp.GetLayer()==pcbnew.B_Cu else 'F'))
@@ -17,7 +22,7 @@ POTS={'Potentiomètre Cutoff':(27,52),'Potentiomètre Resonance':(27,83),'Potent
       'Potentiomètre Volume (taper log), sens horaire = plus fort':(84,18)}
 SHAFT=(7.0,2.5)
 for role,(x,y) in POTS.items():
-    r=ref_by(role=role)[0]; place(r,x-SHAFT[0],y-SHAFT[1],0,False); occupy(r)
+    r=ref_by(role=role)[0]; place(r,x-SHAFT[0],y-SHAFT[1],0,False); occupy_pads(r)
 oled=ref_by(value='OLED')[0]
 align_pads(oled,'1','4',(1,0),(16.34,8.8),False); occupy(oled)
 holes=ref_by(libid='Mechanical:MountingHole')
@@ -38,12 +43,30 @@ align_pads('J3','1','22',(1,0),(23.33,41.0),True); occupy('J3')
 align_pads('J4','1','22',(1,0),(23.33,63.86),True); occupy('J4')
 align_pads('J5','1','8',(0,1),(94,27),True); occupy('J5')
 align_pads('J2','1','5',(0,1),(13.5,15.5),True); occupy('J2')
-align_pads('J9','1','6',(1,0),(40,69),True); occupy('J9')
-align_pads('J10','1','3',(1,0),(40,84.24),True); occupy('J10')
-align_pads('J7','1','6',(1,0),(82,69),True); occupy('J7')
-align_pads('J8','1','4',(1,0),(82,84.24),True); occupy('J8')
-align_pads('NT1','1','2',(0,1),(46.0,66.0),True); occupy('NT1')
+align_pads('J9','1','6',(1,0),(54,69),True); occupy('J9')
+align_pads('J10','1','3',(1,0),(54,84.24),True); occupy('J10')
+align_pads('J7','1','6',(1,0),(85,69),True); occupy('J7')
+align_pads('J8','1','4',(1,0),(85,84.24),True); occupy('J8')
+align_pads('NT1','1','2',(0,1),(58.0,65.9),True); occupy('NT1')
 align_pads('U6','1','8',(0,1),(12.5,70.5),True); occupy('U6')
+
+# ===== BLOC VCF COMPACT (expo converter + ladder + tampons), face arriere =====
+XS=[22.8,31.4,40.0,48.6]
+LAD={1:('Q12','Q13'),2:('Q14','Q15'),3:('Q16','Q17'),4:('Q18','Q19')}
+TAIL={1:('Q4','Q5'),2:('Q6','Q7'),3:('Q8','Q9'),4:('Q10','Q11')}
+CAPS=['C27','C28','C29','C30']
+for n in (1,2,3,4):
+    x=XS[n-1]
+    place(LAD[n][0],x,74.8,0,True); occupy(LAD[n][0])
+    place(LAD[n][1],x,78.8,0,True); occupy(LAD[n][1])
+    place(TAIL[n][0],x,83.2,0,True); occupy(TAIL[n][0])
+    place(TAIL[n][1],x,87.2,0,True); occupy(TAIL[n][1])
+    align_pads(CAPS[n-1],'1','2',(1,0),(x-2.5,91.1),True); occupy(CAPS[n-1])
+align_pads('RT1','1','2',(0,1),(36.0,80.0),True); occupy('RT1')
+place('U1',18.8,69.4,0,True); occupy('U1')
+place('Q3',18.8,77.0,0,True); occupy('Q3')
+place('U3',31.0,69.0,0,True); occupy('U3')
+place('U4',46.5,69.0,0,True); occupy('U4')
 # ----- packer -----
 def free(b,zone,margin=0.35):
     if b[0]<zone[0] or b[1]<zone[1] or b[2]>zone[2] or b[3]>zone[3]: return False
@@ -69,47 +92,104 @@ def pack(ref,zones,step=0.6,back=True):
 Z_PWL=(2.5,10,10.8,37); Z_POW=(11,10,34,37); Z_TOPR=(75,22,98,37)
 Z_LEFT=(2.5,38,14.5,66); Z_RIGHT=(85.5,38,98,66)
 Z_MID=(16,42.5,84.5,62.5)
-Z_ANL=(14,67,38.5,98); Z_ANB=(38.5,86,98,98.8); Z_ANM=(38.5,67,98,86); Z_ANALL=(2.5,67,98,98.8)
+Z_V=(14.5,66.2,52.8,99.2); Z_R=(53,67,98,99.2); Z_ANALL=(2.5,67,98,99.2)
 order=[ # (refs, zones)
  (['C1','C5'],[Z_PWL]),
  (['F1','FB1','D1'],[Z_POW]),
  (['C9','C12'],[Z_LEFT]),
  (['FB2','FB3'],[Z_RIGHT,Z_LEFT]),
- (['C27','C28','C29','C30'],[Z_ANB,Z_ANM]),
- (['U1','U2','U4','U5','U7','U8'],[Z_ANL,Z_ANM,Z_ANB]),
+ (['U2','U5','U7','U8'],[Z_R]),
 ]
 def pk(ref_list,zones):
     for r in ref_list: pack(r,zones)
 for rl,z in order: pk(rl,z)
 # tests points : THT pads
 tps=[p['ref'] for p in C.parts if p['libid']=='Connector:TestPoint']
-# groupes SMD
+# ===== placement conscient des connexions (analogique) =====
+import collections, math
+GLOBALNETS={'GND','GNDA','+12V','-12V','+3V3','+3V3_POT','+5V_IN','+5V_SW','+5V_DK','VBUS','VBUS_F','+12V_RAW','-12V_RAW'}
+PLACED=set(['J1','J2','J3','J4','J5','J6','J7','J8','J9','J10','J11','U6','U1','U3','U4','Q3','RT1','NT1']+[r for r in FP if r.startswith('RV') or r.startswith('H')]+[q for n in LAD for q in LAD[n]+TAIL[n]]+CAPS)
+PART={p['ref']:p for p in C.parts}
+SENSF=set(['C1N','TB_OUT','TB','E_BUS','CV_D','A0','B0','A1','B1','A2','B2','A3','B3','A4','B4'])
+def padxy(ref,pad):
+    for pd in FP[ref].Pads():
+        if pd.GetNumber()==pad: return (mm(pd.GetPosition().x)-OX,mm(pd.GetPosition().y)-OY)
+def anchor(ref):
+    p=PART[ref]; pts=[]
+    m=re.match(r'Découplage (U\d)',p['role']) if p['libid']=='Device:C' else None
+    if m:
+        ic={'U1':'U1','U4':'U2','U2':'U3','U3':'U4','U5':'U5','U8':'U6','U6':'U7','U7':'U8'}.get(m.group(1))
+        other=[n for n in p['pins'].values() if n in ('+12V','-12V')]
+        if ic in PLACED and other:
+            for pd in FP[ic].Pads():
+                if pd.GetNetname()==other[0]: return (mm(pd.GetPosition().x)-OX,mm(pd.GetPosition().y)-OY)
+    nets=[n for n in p['pins'].values() if n not in GLOBALNETS and n!='NC']
+    sens=[n for n in nets if n in SENSF]
+    cand=sens if sens else nets
+    best=None
+    for net in cand:
+        pts=[]
+        for q in C.parts:
+            if q['ref'] in PLACED and q['ref']!=ref:
+                for pn,nn in q['pins'].items():
+                    if nn==net:
+                        xy=padxy(q['ref'],pn)
+                        if xy: pts.append(xy)
+        if pts and (best is None or len(pts)<len(best)): best=pts
+    if not best: return None
+    return (sum(x for x,y in best)/len(best),sum(y for x,y in best)/len(best))
+def pack_near(ref,zones,anc,step=0.5,back=True):
+    fp=FP[ref]; place(ref,0,0,0,back); rb=bbox(fp)
+    cands=[]
+    for z in zones:
+        y=z[1]-rb[1]
+        while y+rb[3]<=z[3]+1e-6:
+            x=z[0]-rb[0]
+            while x+rb[2]<=z[2]+1e-6:
+                cx=x+(rb[0]+rb[2])/2; cy=y+(rb[1]+rb[3])/2
+                cands.append((math.hypot(cx-anc[0],cy-anc[1]),x,y,z))
+                x+=step
+            y+=step
+    cands.sort(key=lambda c:c[0])
+    for d,x,y,z in cands:
+        b=(x+rb[0],y+rb[1],x+rb[2],y+rb[3])
+        if free(b,z):
+            place(ref,x,y,0,back); occupy(ref); PLACED.add(ref); return d
+    print('NON PLACE (near) :',ref); return None
+ANA=('expo_ladder','sortie_vca','iabc')
+analog=[p['ref'] for p in C.parts if p['sheet'] in ANA and not p['hand'] and p['ref'] not in PLACED]
+tps_an=[p['ref'] for p in C.parts if p['libid']=='Connector:TestPoint' and any(n in ('E_BUS','TB') for n in p['pins'].values())]
+def area(ref):
+    b=bbox(FP[ref]); return (b[2]-b[0])*(b[3]-b[1])
+ics=[r for r in analog if PART[r]['libid'].startswith('Amplifier')]
+rest_p=[r for r in analog if r not in ics]
+# 1) autres circuits integres : pres des nets deja places, zone analogique droite
+for r in ics:
+    anc=anchor(r) or (70,80)
+    pack_near(r,[Z_R,Z_V],anc)
+# 2) passifs : passes successives (ceux dont l'ancre est connue d'abord)
+remaining=rest_p+tps_an
+for it in range(6):
+    nxt=[]
+    for r in sorted(remaining,key=lambda r:(0 if any(n in SENSF for n in PART[r]['pins'].values()) else 1,-area(r))):
+        anc=anchor(r)
+        if anc is None: nxt.append(r); continue
+        pack_near(r,[Z_ANALL],anc)
+    remaining=[r for r in nxt if r not in PLACED]
+    if not remaining: break
+for r in remaining: pack(r,[Z_ANALL])
+# 3) numerique et alimentation : par zones
 groups={}
 for p in C.parts:
-    if p['libid'].startswith('power') or p['hand']: continue
+    if p['libid'].startswith('power') or p['hand'] or p['ref'] in PLACED or p['sheet'] in ANA: continue
     groups.setdefault((p['sheet'],p['group']),[]).append(p['ref'])
-done=set(FP[r].GetReference() for r in ('U1','U2','U4','U5','U7','U8','NT1'))
-GZ={('alimentation','USB-C et protection'):[Z_POW],('alimentation','Interrupteur des +-12 V (commande GPIO21)'):[Z_POW],
-    ('alimentation','Filtres des rails +-12 V'):[Z_POW,Z_LEFT],('alimentation','Masses et points de test'):[Z_POW],
-    ('mcu_ui',None):[Z_MID,Z_RIGHT,Z_LEFT]}
 for (sh,gr),rl in groups.items():
-    rl=[r for r in rl if r not in done]
-    if (sh,gr) in GZ: z=GZ[(sh,gr)]
-    elif sh=='mcu_ui': z=[Z_MID,Z_RIGHT,Z_LEFT]
-    elif gr.startswith('Ladder') or gr.startswith('Queues'): z=[Z_ANB,Z_ANM,Z_ANL]
-    elif gr.startswith('Expo'): z=[Z_ANL,Z_ANALL]
-    elif gr.startswith('Entrée'): z=[Z_ANM,Z_ANL,Z_ANB]
-    else: z=[Z_ANALL]
-    # gros d'abord (SOT-23 avant passifs)
-    rl.sort(key=lambda r: -abs((lambda b:(b[2]-b[0])*(b[3]-b[1]))(bbox(FP[r]))))
-    pk(rl,z)
-# NTC au centre des transistors du ladder (Q12 a Q19)
-lad=[FP[r] for r in ('Q12','Q13','Q14','Q15','Q16','Q17','Q18','Q19')]
-cx=sum(mm(f.GetPosition().x)-OX for f in lad)/8; cy=sum(mm(f.GetPosition().y)-OY for f in lad)/8
-print('centre du ladder',round(cx,1),round(cy,1))
-pack('RT1',[(cx-9,cy-7,cx+9,cy+7),Z_ANB,Z_ANM])
-# points de test (pastilles, partout ou il reste de la place, face arriere)
-for r in tps: pack(r,[Z_POW,Z_ANALL,Z_MID],0.6)
+    if sh=='alimentation': z=[Z_POW] if 'Filtres' not in gr else [Z_POW,Z_LEFT]
+    else: z=[Z_MID,Z_RIGHT,Z_LEFT]
+    rl=[r for r in rl if r not in PLACED]
+    rl.sort(key=lambda r:-area(r)); pk(rl,z)
+tps=[p['ref'] for p in C.parts if p['libid']=='Connector:TestPoint' and p['ref'] not in PLACED]
+for r in tps: pack(r,[Z_POW,Z_R,Z_MID],0.6)
 # ----- net-tie : pres du point de jonction -----
 
 # ----- annotations (couche Dwgs.User) -----
@@ -121,13 +201,19 @@ for role,(x,y) in POTS.items():
 text(27,52,'Cutoff (bouton D30)',pcbnew.Dwgs_User,1.2); text(73,52,'Forme d onde',pcbnew.Dwgs_User,1.2); text(27,83,'Resonance',pcbnew.Dwgs_User,1.2); text(73,83,'Mix OSC1/OSC2',pcbnew.Dwgs_User,1.2); text(84,18,'Volume',pcbnew.Dwgs_User,1.2)
 rect(6.5,6.3,33.8,34.1); text(20,20,'OLED 0.96 (face avant)',pcbnew.Dwgs_User,1.2)
 rect(15.4,39.7,84.6,65.1); text(50,52,'DevKit ESP32-S3 (face arriere, survol 8.5 mm)',pcbnew.Dwgs_User,1.2)
-rect(38,67.7,70,85.5); text(54,76,'PCM5102A (approx.)',pcbnew.Dwgs_User,1.2)
-rect(80.5,67.7,97.5,85.5); text(89,76,'MCP4728 (approx.)',pcbnew.Dwgs_User,1.2)
+rect(52,67.7,84,85.5); text(68,76,'PCM5102A (approx.)',pcbnew.Dwgs_User,1.2)
+rect(84.5,67.7,98.5,85.5); text(91.5,76,'MCP4728 (approx.)',pcbnew.Dwgs_User,1.2)
+rect(14.5,66.2,52.8,99.2); text(33,100.6,'BLOC VCF COMPACT (expo + ladder)',pcbnew.Dwgs_User,1.2)
 rect(12,10,36,36); text(24,23,'DC-DC (approx.)',pcbnew.Dwgs_User,1.2)
 text(40,-2,'USB-C (tranche haute)',pcbnew.Dwgs_User,1.2); text(60,-2,'Jack 6.35 (tranche haute)',pcbnew.Dwgs_User,1.2)
 text(50,102,'ZONE ANALOGIQUE (y>67) - GNDA',pcbnew.Dwgs_User,1.2); text(50,-5,'ZONE NUMERIQUE / ALIM (y<67) - GND',pcbnew.Dwgs_User,1.2)
 # ----- controle de chevauchement -----
-refsl=list(FP.keys()); boxes={r:bbox(FP[r]) for r in refsl}
+refsl=list(FP.keys()); boxes={r:bbox(FP[r]) for r in refsl if not r.startswith('RV')}
+for r in refsl:
+    if r.startswith('RV'):
+        for k,pd in enumerate(FP[r].Pads()):
+            bb=pd.GetBoundingBox(); boxes[r+'.p%d'%k]=(mm(bb.GetX())-OX,mm(bb.GetY())-OY,mm(bb.GetRight())-OX,mm(bb.GetBottom())-OY); FP[r+'.p%d'%k]=FP[r]
+refsl=list(boxes.keys())
 def sides(r):
     fp=FP[r]; return 'FB' if is_tht(fp) else ('B' if fp.GetLayer()==pcbnew.B_Cu else 'F')
 bad=[]

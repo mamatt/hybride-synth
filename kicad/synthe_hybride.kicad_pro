@@ -244,7 +244,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "A"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -655,14 +655,6 @@
     "meta": {
       "version": 1
     },
-    "ngspice": {
-      "fix_include_paths": true,
-      "meta": {
-        "version": 0
-      },
-      "model_mode": 4,
-      "workbook_filename": ""
-    },
     "page_layout_descr_file": "",
     "plot_directory": "",
     "reuse_designators": true,
@@ -672,13 +664,38 @@
       {
         "filename": "synthe_hybride.kicad_sch",
         "name": "synthe_hybride",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "c3882b17-741b-48f3-964a-d344af4147c2"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "c3882b17-741b-48f3-964a-d344af4147c2",
+      "synthe_hybride"
+    ],
+    [
+      "be9c1a2f-f7e3-402d-9251-dd5c7ade36e5",
+      "Alimentation"
+    ],
+    [
+      "c83a4ba0-4d82-4897-be7c-4a8be45a307d",
+      "MCU_UI"
+    ],
+    [
+      "0d865bf3-d208-4b07-bb9c-26875e20a68a",
+      "Expo_Ladder"
+    ],
+    [
+      "318da5fa-60a5-4b33-b883-9930bfef3d63",
+      "Sortie_VCA"
+    ],
+    [
+      "51dc16da-4b85-4b7e-b80b-05981a2fd169",
+      "Commande_Iabc"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

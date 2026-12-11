@@ -1,8 +1,7 @@
-Generateur (Etapes 3 et 4) - SOURCE UNIQUE : circuit.py (parts, nets, empreintes)
-- gen.py        : ecrit les .kicad_sch (format KiCad 7, lisible par KiCad 10). Prerequis : KiCad 7 (symboles dans /usr/share/kicad/symbols).
-- pcbgen.py + placement.py : ecrit synthe_hybride.kicad_pcb avec l'API pcbnew de KiCad 7 (contour, empreintes placees, nets, plans de masse non remplis).
-- panel.py      : gabarit de face avant (SVG + DXF).
-- export_bom.py : BOM JLCPCB, BOM manuelle, CPL preliminaire (necessite kicad-cli pcb export pos).
-- check_net.py, erc_lite.py : controles (netlist KiCad identique au circuit prevu, types de broches).
-- spice_gen.py, run_fe.py, run_fe2.py : simulation ngspice generee depuis circuit.py.
-Chemins codes en dur : /home/claude/sch (adapter si deplace). Les coordonnees de placement sont dans placement.py.
+Generateur (Etapes 3 et 4) - SOURCE UNIQUE : circuit.py
+- gen.py : schemas .kicad_sch (format KiCad 7, lisible par KiCad 10). pcbgen.py + placement.py : PCB place (bloc VCF compact, placement par proximite).
+- Autoroutage en deux temps (Freerouting 1.9.0, Java 21, xvfb) : s1a.py (nets sensibles, couche arriere seule) -> imp.py -> s2.py (le reste, pistes sensibles figees) -> final.py (import + remplissage des zones).
+  Particularites : l'API ImportSpecctraSES de KiCad 7 refuse un fichier hors interface (import ecrit a la main, route_lib.py) ; les segments de moins de 1 micron sont supprimes (Freerouting bloque dessus) ; une carte pcbnew par processus.
+- strip_silk.py : retire la serigraphie des petits CMS. conn_check.py : liaisons manquantes par net.
+- export_bom.py : BOM JLCPCB, BOM manuelle, CPL preliminaire.
+Chemins codes en dur : /home/claude/sch.

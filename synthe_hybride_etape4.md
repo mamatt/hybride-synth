@@ -60,10 +60,10 @@
 |---|---|---|
 | Bande haute | 0 à 37 | USB-C, jack, alimentation (PTC, ferrite, Schottky, interrupteur ±12 V, DC-DC, électrolytiques 5 V) |
 | Bande DevKit | 39,7 à 65,1 | DevKit horizontal. Rangées d'embases à **y = 41,0 et y = 63,86**, broche 1 en **x = 23,33**, pas 2,54 mm, broche 22 en x = 76,67 |
-| Bande analogique | 66,7 à 99,6 | PCM5102A et MCP4728 (embases à y = 69 et 84,24), LM13700 (support DIP en x 3,4 à 14,2, y 70,5 à 91,5), expo converter, ladder, AOP, VCA |
+| Bande analogique | 66,7 à 99,6 | **bloc VCF compact** (expo converter + ladder + tampons, x 14,5 à 52,8), PCM5102A (embases x 54 à 66,7) et MCP4728 (x 85 à 97,7) aux rangées y = 69 et 84,24, LM13700 (support DIP en x 3,4 à 14,2, y 70,5 à 91,5), AOP du gain et du VCA |
 | Bande gauche | x 2,5 à 14,5, y 38 à 66 | Réserves ±12 V (47 µF), perles de ferrite des rails (zone analogique en prolongement) |
 
-**Positions fixes** (face arrière) : J1 USB-C (40,0 ; 4,2), J11 jack (axe x = 60,4), J3/J4 embases DevKit, J2 DC-DC (13,5 ; 15,5) à la verticale, J5 extension (94 ; 27) à la verticale, J9/J10 PCM5102A en (40 ; 69) et (40 ; 84,24), J7/J8 MCP4728 en (82 ; 69) et (82 ; 84,24), net-tie NT1 en (46,0 ; 66,5), trous M3 en (96 ; 4), (4 ; 39), (4 ; 96), (96 ; 96).
+**Positions fixes** (face arrière) : J1 USB-C (40,0 ; 4,2), J11 jack (axe x = 60,4), J3/J4 embases DevKit, J2 DC-DC (13,5 ; 15,5) à la verticale, J5 extension (94 ; 27) à la verticale, J9/J10 PCM5102A en (54 ; 69) et (54 ; 84,24), J7/J8 MCP4728 en (85 ; 69) et (85 ; 84,24), net-tie NT1 en (58 ; 66), trous M3 en (96 ; 4), (4 ; 39), (4 ; 96), (96 ; 96).
 
 **Contrôles faits par script** : 167 empreintes, **450 pads avec net, 0 écart** avec la définition du circuit ; **0 chevauchement** de boîtes englobantes (une exception de moins de 0,1 mm entre NT1 et J9) ; rien hors de la carte.
 
@@ -78,7 +78,7 @@
 | GNDA | GNDA | y de 66,7 à 99,6 sur toute la largeur, plus la bande gauche (x 0,4 à 15, y 36 à 66,7) |
 | GND | GND | le reste (y jusqu'à 65,9 et la partie haute) |
 
-- La **séparation** entre les deux plans passe en y ≈ 66. Le **net-tie NT1** (46 ; 66,5) les relie en **un seul point**, **placé au passage des signaux I2S** (x 40 à 53) pour limiter les boucles de retour.
+- La **séparation** entre les deux plans passe en y ≈ 66. Le **net-tie NT1** (58 ; 66) les relie en **un seul point**, **placé au passage des signaux I2S** (x 54 à 67) pour limiter les boucles de retour.
 - Les signaux numériques qui traversent (I2S, I2C, CV) passent par la face arrière et sont en série avec 100 Ω pour I2S.
 - Le **jack** (sleeve = GNDA) est dans la zone GND : faire courir le signal de sortie et son retour GNDA côte à côte depuis la zone analogique jusqu'au jack (ou accepter un pont de GNDA local).
 - Les zones se remplissent dans KiCad avec la touche **B**. Dans un test sur copie, le remplissage donne bien deux plans séparés avec thermiques sur les pastilles.
@@ -103,7 +103,7 @@ Piste minimale 0,15 mm (retenue ≥ 0,2), isolement ≥ 0,2 mm, via **0,3 / 0,6 
 1. **C1N** (collecteur de Q3, entrée inverseuse de U1, Rref 10 MΩ) : nœud à très haute impédance. Le plus court possible, **sans via**, entouré d'un **anneau de garde relié à GNDA**, à nettoyer du flux après soudure.
 2. **Bus TB** (bases des 8 queues) : en **étoile** depuis la sortie de U1B (via 100 Ω). **E_BUS** (9 émetteurs) : étoile courte autour de Q3, 0,3 mm minimum.
 3. **Ladder** : les paires A et B de chaque étage de **longueurs égales** et symétriques, les 4 condensateurs film placés entre les paires correspondantes. Éloigner le ladder des alimentations (le DC-DC est à plus de 50 mm).
-4. **NTC (RT1)** : la poser **au centre des transistors Q12 à Q19** (centre du ladder en environ (62 ; 94)). Le placeur l'a mise à environ 12 mm de ce centre (54,7 ; 82,2) : **à rapprocher à la main**.
+4. **NTC (RT1)** : posée **entre les colonnes des étages 2 et 3**, au centre des transistors Q12 à Q19, en (36 ; 80).
 5. **Découplage** : chaque 100 nF au plus près de la broche d'alimentation de son circuit, sur les deux rails.
 6. **Rails ±12 V** : pistes larges, ferrites et réserves en tête, chemin direct vers l'analogique par la bande gauche.
 7. **USB** : D+ / D− courtes, en parallèle, sur le plan de masse ; le rythme full-speed (12 Mb/s) ne demande pas d'adaptation de longueur.
@@ -141,6 +141,48 @@ Je peux écrire le code complet (Arduino-ESP32 3.x sous PlatformIO) : USB-MIDI, 
 
 ---
 
+## 11. Retour ERC / DRC de KiCad 10 (08/12/2026), regroupement du VCF et autoroutage
+
+### Lecture des rapports envoyés
+| Rapport | Contenu | Nature |
+|---|---|---|
+| ERC | 25 avertissements, **tous** `lib_symbol_mismatch` | **Sans gravité électrique.** Les symboles du schéma viennent des bibliothèques de **KiCad 7** ; KiCad 10 en a des versions légèrement différentes (MMBT3904 ×18, potentiomètres ×5, USB-C ×1, NTC ×1). Aucune erreur de broche ni de connexion. **Correction** : *Outils → Mettre à jour les symboles depuis la bibliothèque*, tout sélectionner |
+| DRC, 327 `unconnected_items` | Liaisons non routées | **Attendu** : la carte était placée mais non routée |
+| DRC, 240 avertissements de sérigraphie | 142 `silk_overlap`, 97 `silk_over_copper`, 1 `silk_edge_clearance` | **Cosmétique** : textes de référence sur des pastilles, composants serrés |
+| DRC, le reste | **Aucun** défaut de courtyard, d'isolement, de perçage, de bord ni d'empreinte | Le placement passe ces contrôles |
+
+⚠️ Le rapport ERC indique « Report includes: Warnings » : si la fenêtre ERC affiche aussi des erreurs, l'export n'en contenait pas.
+
+### Ce qui a été fait (09 à 12/12/2026)
+1. **Sérigraphie** : références et valeurs sur la couche Fab, sérigraphie des petits CMS retirée (851 éléments), texte des trous M3 masqué.
+2. **VCF regroupé** (ta demande) : le ladder n'est plus étalé. Bloc compact en **x 14,5 à 52,8, y 66,2 à 99,2** : les 16 transistors en 4 colonnes d'étage (pas 8,4 mm), les 4 condensateurs film sous les colonnes, la NTC au centre, l'expo converter (U1, Q3), les pilotes d'entrée (U3) et les tampons de sortie (U4) en haut. Le PCM5102A passe en x 54 à 66,7 et le MCP4728 en x 85 à 97,7.
+3. **Placement par proximité** : chaque petit composant est posé le plus près possible des nets qu'il relie (le nœud C1N à 10 MΩ s'étend désormais sur 8 × 7 mm, contre 11 × 15 avant).
+4. **Autoroutage en deux temps** (Freerouting 1.9.0) : d'abord les nets sensibles seuls, sur la couche arrière uniquement, sans via, puis tout le reste autour de ces pistes figées.
+
+### Résultat (trois cartes dans le zip)
+| Carte | Liaisons ouvertes (KiCad) | Remarque |
+|---|---|---|
+| `synthe_hybride_routed_analogique_d_abord` (**principale**) | **37** | C1N **15 mm sans via** ; CV_D 14 mm, A0 12 mm, TB_OUT 12 mm, A3/A4/B0/B4 sans via ; ladder A1 à B4 de 19 à 33 mm avec au plus 2 vias |
+| `synthe_hybride_routed_libre` | 25 | Routage libre sur les deux couches, mais **C1N avec 2 vias** et vias sur la plupart des nets sensibles |
+| `synthe_hybride_place_non_route` | 348 | Placée seulement |
+
+### Ce que ces cartes ne valent PAS ⚠️
+- **Les liaisons restantes sont surtout dans le bloc VCF lui-même** : le bloc est dense et deux couches ne suffisent pas à l'autorouteur. Sur la carte principale il reste notamment E_BUS (émetteurs de Q6 et Q7), TB (bases de Q4 à Q7 et Rbuf), C1N (collecteur de Q3), A1/A2/B1/B2/B3/A4/B4 (collecteurs de queue et condensateurs), LAD_A4B, N_SUM, V3, ainsi que +12V (8), GNDA (6), GND (2), -12V (2) et quelques liaisons isolées. **À finir à la main dans KiCad 10.**
+- **DRC non exécuté après routage** (pas de DRC en ligne de commande dans KiCad 7) : relancer le DRC dans KiCad 10 et me renvoyer le rapport.
+- Trois itérations de plus de l'autorouteur ne réduisent plus le nombre de liaisons ouvertes (37 → 39).
+- Les plans de masse de la face avant sont à remplir (touche B) ; ils seront fragmentés par les pistes de la couche avant.
+- **Ce sont des bases de travail, pas des cartes à fabriquer.**
+
+### Pistes pour finir
+1. Terminer à la main les 20 liaisons du bloc VCF (le bloc est petit, quelques minutes de routage manuel).
+2. Si le bloc reste trop dense : écarter légèrement les colonnes d'étage (pas 9,5 mm au lieu de 8,4) en gardant la compacité.
+3. Corriger les 5 à 8 liaisons de masse/alimentation après le remplissage des plans.
+
+### Fichiers
+`kicad/synthe_hybride.kicad_pcb` = carte principale (VCF compact, analogique d'abord). Variantes dans `kicad/variantes/`. Scripts de placement, d'autoroutage en deux temps et de contrôle dans `generateur/` (`s1a.py`, `s1b.py`, `s2.py`, `route_lib.py`, `final.py`, `conn_check.py`).
+
+---
+
 ## 10. Prompt de reprise (à coller dans une nouvelle conversation)
 
 ```
@@ -152,7 +194,7 @@ USB-C unique sur la tranche haute (MIDI + alimentation), ±12 V activés par GPI
 condensateurs du ladder en film 47 nF.
 Face avant (vue de face, mm) : OLED en haut à gauche, Volume (analogique, A10K) en (84;18), Cutoff (27;52, bouton D30), Forme d'onde (73;52),
 Résonance (27;83), Mix OSC1/OSC2 (73;83). Jack 6,35 mm et USB-C sur la tranche haute.
-Étape 4 faite : PCB placé (167 empreintes, 450 pads avec net, 0 écart), plans de masse GND/GNDA séparés par un net-tie en (46;66,5), pas de routage.
+Étape 4 faite : PCB placé (167 empreintes, 450 pads avec net, 0 écart), plans de masse GND/GNDA séparés par un net-tie en (58;66). Retour KiCad 10 : ERC 25 avertissements de version de symboles seulement ; DRC = chevelu + sérigraphie. Autoroutage de base fait (30 liaisons restantes) mais les nets analogiques sensibles sont mal routés : regrouper le ladder puis router à la main les nets sensibles (section 11 du document étape 4).
 Je n'ai pas de MCP KiCad : ne génère pas de PCB routé. Commence par l'Étape 5 (firmware Arduino-ESP32 3.x sous PlatformIO)
 en respectant l'attribution des GPIO du document étape 3, section 3, et la correction de dérive par la NTC.
 ```

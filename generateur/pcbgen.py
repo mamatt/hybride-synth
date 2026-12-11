@@ -61,5 +61,11 @@ refs={p['role']:p['ref'] for p in C.parts if p['role']}
 def R_(role): 
     m=[p['ref'] for p in C.parts if p['role']==role]; assert m,role; return m[0]
 exec(open('/home/claude/sch/placement.py').read())
+# references et valeurs : couche Fab (evite les avertissements de serigraphie), trous M3 sans texte
+for r,fp in FP.items():
+    back=fp.GetLayer()==pcbnew.B_Cu
+    fp.Reference().SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab)
+    fp.Value().SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab); fp.Value().SetVisible(False)
+    if r.startswith('H'): fp.Reference().SetVisible(False)
 board.Save('/home/claude/sch/out/synthe_hybride.kicad_pcb')
 print('PCB ecrit')
