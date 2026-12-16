@@ -664,7 +664,7 @@
       {
         "filename": "synthe_hybride.kicad_sch",
         "name": "synthe_hybride",
-        "uuid": "c3882b17-741b-48f3-964a-d344af4147c2"
+        "uuid": "2bd36f25-7316-42bb-85cc-74bd2c8c1870"
       }
     ],
     "used_designators": "",
@@ -672,27 +672,27 @@
   },
   "sheets": [
     [
-      "c3882b17-741b-48f3-964a-d344af4147c2",
+      "2bd36f25-7316-42bb-85cc-74bd2c8c1870",
       "synthe_hybride"
     ],
     [
-      "be9c1a2f-f7e3-402d-9251-dd5c7ade36e5",
+      "2df666fa-cced-48cf-b496-dc48fb086c8d",
       "Alimentation"
     ],
     [
-      "c83a4ba0-4d82-4897-be7c-4a8be45a307d",
+      "b1160399-bcea-4847-859d-3a56669716b7",
       "MCU_UI"
     ],
     [
-      "0d865bf3-d208-4b07-bb9c-26875e20a68a",
+      "3ea80e55-79dc-4983-958c-19411d4bc306",
       "Expo_Ladder"
     ],
     [
-      "318da5fa-60a5-4b33-b883-9930bfef3d63",
+      "6d0dbfef-f18c-4aa7-893c-ccddc03abb04",
       "Sortie_VCA"
     ],
     [
-      "51dc16da-4b85-4b7e-b80b-05981a2fd169",
+      "f85080c6-842b-4c8c-9e50-8eeb46618ad3",
       "Commande_Iabc"
     ]
   ],

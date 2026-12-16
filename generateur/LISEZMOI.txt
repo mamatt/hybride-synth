@@ -1,7 +1,7 @@
 Generateur (Etapes 3 et 4) - SOURCE UNIQUE : circuit.py
-- gen.py : schemas .kicad_sch (format KiCad 7, lisible par KiCad 10). pcbgen.py + placement.py : PCB place (bloc VCF compact, placement par proximite).
-- Autoroutage en deux temps (Freerouting 1.9.0, Java 21, xvfb) : s1a.py (nets sensibles, couche arriere seule) -> imp.py -> s2.py (le reste, pistes sensibles figees) -> final.py (import + remplissage des zones).
-  Particularites : l'API ImportSpecctraSES de KiCad 7 refuse un fichier hors interface (import ecrit a la main, route_lib.py) ; les segments de moins de 1 micron sont supprimes (Freerouting bloque dessus) ; une carte pcbnew par processus.
-- strip_silk.py : retire la serigraphie des petits CMS. conn_check.py : liaisons manquantes par net.
-- export_bom.py : BOM JLCPCB, BOM manuelle, CPL preliminaire.
-Chemins codes en dur : /home/claude/sch.
+- gen.py : schemas .kicad_sch (KiCad 7, lisible par KiCad 10). pcbgen.py + placement.py : PCB place (bloc VCF compact, colonnes au pas de 9,5 mm, jack en saillie JACK_OVERHANG=7 mm).
+- make_pro.py : classes de nets alignees sur le routeur (Default 0,15 mm / Alim 0,2 / Analogique_sensible 0,25).
+- Routage (Freerouting 1.9.0, Java 21, xvfb) : s1a.py (nets sensibles, couche arriere seule) -> imp.py -> s2.py (le reste) -> final.py (import + remplissage) ; clean.py / clean_all.sh retirent les bouts de piste en cul-de-sac ; fillsave.py remplit les zones.
+  Particularites : l'API ImportSpecctraSES de KiCad 7 refuse un fichier hors interface (import ecrit a la main, route_lib.py) ; segments < 1 micron supprimes ; une carte pcbnew par processus (les objets deviennent invalides apres Remove).
+  Freerouting bloque parfois a l'ouverture du DSN sur des cartes deja routees : relancer avec un autre nombre de passes, ou nettoyer d'abord.
+- strip_silk.py : retire la serigraphie des petits CMS. conn_check.py : liaisons manquantes par net (test geometrique des pastilles).

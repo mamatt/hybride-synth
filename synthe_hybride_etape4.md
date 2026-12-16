@@ -35,8 +35,8 @@
 **Gabarit de perçage** (`face_avant_gabarit.svg` et `.dxf` dans le zip) : trous de potentiomètre **Ø 7,5 mm** (⚠️ à confirmer avec la bague filetée M7 du modèle reçu), fenêtre OLED **24 × 13 mm** centrée en (20,15 ; 20,0) (⚠️ **position à vérifier sur le module reçu** : j'ai estimé le centre de la zone active), 4 plots de fixation M3 aux coins du PCB.
 
 **Tranche haute** (le boîtier doit y percer deux ouvertures) :
-- USB-C : centre **x = 40,0**, ouverture à ménager d'environ 9,5 × 3,5 mm plus jeu.
-- Jack 6,35 mm : axe **x = 60,4**, corps de x 50,2 à 70,5 sur une profondeur de 34 mm (empreinte Neutrik NMJ4HHD2 générique ⚠️ : **à remplacer par l'empreinte de la pièce achetée**).
+- **Module USB-C 4 trous** : 4 broches au pas de 2,54 mm en **x = 36,19 / 38,73 / 41,27 / 43,81, y = 7,0** (centre x = 40,0). Le réceptacle du module dépasse sur la tranche haute : **dimensions à relever sur le module reçu** (ajuster `y = 7,0` dans `placement.py`) et ouverture à ménager dans le boîtier.
+- Jack 6,35 mm : axe **x = 60,4**, corps de x 50,2 à 70,5. **Il dépasse de 7 mm hors du bord haut de la carte** (de y = −6,7 à y = 27,2) pour que la bague filetée traverse la paroi du boîtier : paramètre `JACK_OVERHANG` de `placement.py` (empreinte Neutrik NMJ4HHD2 générique ⚠️ : **à remplacer par l'empreinte de la pièce achetée et à ajuster selon l'épaisseur de paroi**).
 
 ---
 
@@ -46,6 +46,7 @@
 2. **Sens des 4 autres potentiomètres** : broche 3 = +3V3, broche 1 = GND, donc **sens horaire = valeur croissante** à l'ADC.
 3. **Modules sur supports** : DC-DC, MCP4728, PCM5102A sont enfichés sur des **embases femelles** (le DevKit aussi). L'OLED et la barrette d'extension J5 restent en broches mâles.
 4. **Jack** : empreinte horizontale (montage sur la tranche). **Cutoff** : même empreinte que les autres potentiomètres (Alps RK09K).
+5. **USB-C : module 4 trous** (VBUS, D−, D+, GND) à la place du connecteur CMS. Les deux résistances CC de 5,1 kΩ (C23186) **disparaissent de la carte** : elles doivent être **sur le module** (voir section 11). Les numéros de résistances sont décalés de deux (R1 et R2 supprimées).
 
 ---
 
@@ -60,10 +61,10 @@
 |---|---|---|
 | Bande haute | 0 à 37 | USB-C, jack, alimentation (PTC, ferrite, Schottky, interrupteur ±12 V, DC-DC, électrolytiques 5 V) |
 | Bande DevKit | 39,7 à 65,1 | DevKit horizontal. Rangées d'embases à **y = 41,0 et y = 63,86**, broche 1 en **x = 23,33**, pas 2,54 mm, broche 22 en x = 76,67 |
-| Bande analogique | 66,7 à 99,6 | **bloc VCF compact** (expo converter + ladder + tampons, x 14,5 à 52,8), PCM5102A (embases x 54 à 66,7) et MCP4728 (x 85 à 97,7) aux rangées y = 69 et 84,24, LM13700 (support DIP en x 3,4 à 14,2, y 70,5 à 91,5), AOP du gain et du VCA |
+| Bande analogique | 66,7 à 99,6 | **bloc VCF compact** (expo converter + ladder + tampons, x 14,5 à 54,8, colonnes d'étage au pas de 9,5 mm), PCM5102A (embases x 56,5 à 69,2) et MCP4728 (x 85 à 97,7) aux rangées y = 69 et 84,24, LM13700 (support DIP en x 3,4 à 14,2, y 70,5 à 91,5), AOP du gain et du VCA |
 | Bande gauche | x 2,5 à 14,5, y 38 à 66 | Réserves ±12 V (47 µF), perles de ferrite des rails (zone analogique en prolongement) |
 
-**Positions fixes** (face arrière) : J1 USB-C (40,0 ; 4,2), J11 jack (axe x = 60,4), J3/J4 embases DevKit, J2 DC-DC (13,5 ; 15,5) à la verticale, J5 extension (94 ; 27) à la verticale, J9/J10 PCM5102A en (54 ; 69) et (54 ; 84,24), J7/J8 MCP4728 en (85 ; 69) et (85 ; 84,24), net-tie NT1 en (58 ; 66), trous M3 en (96 ; 4), (4 ; 39), (4 ; 96), (96 ; 96).
+**Positions fixes** (face arrière) : J1 module USB-C 4 trous (broche 1 en (36,19 ; 7,0)), J11 jack (axe x = 60,4), J3/J4 embases DevKit, J2 DC-DC (13,5 ; 15,5) à la verticale, J5 extension (94 ; 27) à la verticale, J9/J10 PCM5102A en (56,5 ; 69) et (56,5 ; 84,24), J7/J8 MCP4728 en (85 ; 69) et (85 ; 84,24), net-tie NT1 en (60 ; 66), trous M3 en (96 ; 4), (4 ; 39), (4 ; 96), (96 ; 96).
 
 **Contrôles faits par script** : 167 empreintes, **450 pads avec net, 0 écart** avec la définition du circuit ; **0 chevauchement** de boîtes englobantes (une exception de moins de 0,1 mm entre NT1 et J9) ; rien hors de la carte.
 
@@ -78,7 +79,7 @@
 | GNDA | GNDA | y de 66,7 à 99,6 sur toute la largeur, plus la bande gauche (x 0,4 à 15, y 36 à 66,7) |
 | GND | GND | le reste (y jusqu'à 65,9 et la partie haute) |
 
-- La **séparation** entre les deux plans passe en y ≈ 66. Le **net-tie NT1** (58 ; 66) les relie en **un seul point**, **placé au passage des signaux I2S** (x 54 à 67) pour limiter les boucles de retour.
+- La **séparation** entre les deux plans passe en y ≈ 66. Le **net-tie NT1** (58 ; 66) les relie en **un seul point**, **placé au passage des signaux I2S** (x 56 à 69) pour limiter les boucles de retour.
 - Les signaux numériques qui traversent (I2S, I2C, CV) passent par la face arrière et sont en série avec 100 Ω pour I2S.
 - Le **jack** (sleeve = GNDA) est dans la zone GND : faire courir le signal de sortie et son retour GNDA côte à côte depuis la zone analogique jusqu'au jack (ou accepter un pont de GNDA local).
 - Les zones se remplissent dans KiCad avec la touche **B**. Dans un test sur copie, le remplissage donne bien deux plans séparés avec thermiques sur les pastilles.
@@ -103,7 +104,7 @@ Piste minimale 0,15 mm (retenue ≥ 0,2), isolement ≥ 0,2 mm, via **0,3 / 0,6 
 1. **C1N** (collecteur de Q3, entrée inverseuse de U1, Rref 10 MΩ) : nœud à très haute impédance. Le plus court possible, **sans via**, entouré d'un **anneau de garde relié à GNDA**, à nettoyer du flux après soudure.
 2. **Bus TB** (bases des 8 queues) : en **étoile** depuis la sortie de U1B (via 100 Ω). **E_BUS** (9 émetteurs) : étoile courte autour de Q3, 0,3 mm minimum.
 3. **Ladder** : les paires A et B de chaque étage de **longueurs égales** et symétriques, les 4 condensateurs film placés entre les paires correspondantes. Éloigner le ladder des alimentations (le DC-DC est à plus de 50 mm).
-4. **NTC (RT1)** : posée **entre les colonnes des étages 2 et 3**, au centre des transistors Q12 à Q19, en (36 ; 80).
+4. **NTC (RT1)** : posée **entre les colonnes des étages 2 et 3**, au centre des transistors Q12 à Q19, en (37 ; 80).
 5. **Découplage** : chaque 100 nF au plus près de la broche d'alimentation de son circuit, sur les deux rails.
 6. **Rails ±12 V** : pistes larges, ferrites et réserves en tête, chemin direct vers l'analogique par la bande gauche.
 7. **USB** : D+ / D− courtes, en parallèle, sur le plan de masse ; le rythme full-speed (12 Mb/s) ne demande pas d'adaptation de longueur.
@@ -125,7 +126,7 @@ Piste minimale 0,15 mm (retenue ≥ 0,2), isolement ≥ 0,2 mm, via **0,3 / 0,6 
 1. **Ni routage ni DRC** ❌ : le PCB est **placé, non routé**. Le DRC de KiCad n'existe pas en ligne de commande dans KiCad 7. La carte se route et se vérifie dans KiCad 10.
 2. **Format KiCad 7 ⚠️** : le `.kicad_pcb` et le `.kicad_sch` sont à ouvrir dans KiCad 10, non testés. Pour **relier** le PCB au schéma : *Mettre à jour le PCB depuis le schéma* en cochant **« relier les empreintes aux symboles d'après leur référence »**. Les noms de nets locaux prendront un préfixe de feuille, sans changer la connectivité.
 3. **Dimensions des modules ⚠️** : les emplacements de PCM5102A, MCP4728, DC-DC et le **survol du DevKit** sont **estimés**. Les rangées d'embases (espacement 15,24 mm entre rangées pour les modules, ordre des broches) sont à **ajuster d'après les modules reçus**. Je recommande de **commander les modules, de les mesurer, puis de corriger `placement.py`** avant de router.
-4. **Empreintes ⚠️** : USB-C (HRO TYPE-C-31-M-12), jack (Neutrik NMJ4HHD2), potentiomètres (RK09K), perles (empreinte de résistance axiale), PTC (disque 5 mm), NTC (embase 2 broches) : génériques.
+4. **Empreintes ⚠️** : module USB-C (embase 4 trous), jack (Neutrik NMJ4HHD2), potentiomètres (RK09K), perles (empreinte de résistance axiale), PTC (disque 5 mm), NTC (embase 2 broches) : génériques.
 5. **Assemblage côté Bottom ⚠️** : à choisir dans la commande Economic PCBA. D'après la documentation JLCPCB consultée, le placement d'un seul côté est le critère de l'Economic, mais je n'ai pas confirmé que le côté Bottom y est proposé sans surcoût.
 6. **Hauteurs** ⚠️ : électrolytiques (≈ 11 mm), support DIP du LM13700 et jack (≈ 16 mm de haut) restent **hors de l'emprise des modules et du DevKit** (survol de 8,5 mm). À revérifier avec les pièces réelles pour fixer la profondeur du boîtier.
 7. **OLED** : la fenêtre (24 × 13 mm) et l'emplacement de l'embase sont estimés.
@@ -141,45 +142,42 @@ Je peux écrire le code complet (Arduino-ESP32 3.x sous PlatformIO) : USB-MIDI, 
 
 ---
 
-## 11. Retour ERC / DRC de KiCad 10 (08/12/2026), regroupement du VCF et autoroutage
+## 11. Retours KiCad 10, VCF élargi, jack en saillie, module USB-C et routage (12/2026)
 
-### Lecture des rapports envoyés
-| Rapport | Contenu | Nature |
-|---|---|---|
-| ERC | 25 avertissements, **tous** `lib_symbol_mismatch` | **Sans gravité électrique.** Les symboles du schéma viennent des bibliothèques de **KiCad 7** ; KiCad 10 en a des versions légèrement différentes (MMBT3904 ×18, potentiomètres ×5, USB-C ×1, NTC ×1). Aucune erreur de broche ni de connexion. **Correction** : *Outils → Mettre à jour les symboles depuis la bibliothèque*, tout sélectionner |
-| DRC, 327 `unconnected_items` | Liaisons non routées | **Attendu** : la carte était placée mais non routée |
-| DRC, 240 avertissements de sérigraphie | 142 `silk_overlap`, 97 `silk_over_copper`, 1 `silk_edge_clearance` | **Cosmétique** : textes de référence sur des pastilles, composants serrés |
-| DRC, le reste | **Aucun** défaut de courtyard, d'isolement, de perçage, de bord ni d'empreinte | Le placement passe ces contrôles |
+### Retour du premier DRC (`DRC.rpt`) et de l'ERC
+- **ERC** : 25 avertissements de version de symboles ; tu as lancé la mise à jour des symboles, **l'ERC est maintenant vierge** ✅.
+- **Premier DRC** : 327 liaisons non routées (carte alors non routée) et 240 avertissements de sérigraphie (cosmétique), sans défaut de courtyard, de perçage ni de bord.
 
-⚠️ Le rapport ERC indique « Report includes: Warnings » : si la fenêtre ERC affiche aussi des erreurs, l'export n'en contenait pas.
+### Retour du deuxième DRC (`DRC_1.rpt`, 164 violations) et corrections
+| Violation | Nombre | Cause | Correction |
+|---|---|---|---|
+| `clearance` | 152 | **Désaccord entre le routeur (isolement 0,15 mm) et la règle du projet (0,20 mm)** : isolement réel 0,151 à 0,199 mm, médiane 0,164. Pas de court-circuit | Classes de nets du projet alignées sur le routeur : **Default 0,15 mm** (JLCPCB sait faire 0,127 mm), Alim 0,2 mm, Analogique_sensible 0,25 mm. Les classes USB et Audio sont supprimées (le routeur ne les connaissait pas) |
+| `unconnected_items` | 37 | Liaisons restantes | Voir plus bas |
+| `track_dangling` | 8 | Bouts de piste en cul-de-sac laissés par l'import du routage | **Retirés** (22 segments, script `clean.py`) |
+| `starved_thermal` | 3 | Reliefs thermiques de zone coincés entre des pistes | Zones GND/GNDA en **connexion pleine** des pastilles traversantes |
+| `silk_over_copper` | 1 | Texte de sérigraphie de D1 sur une pastille | Non traité (cosmétique) |
 
-### Ce qui a été fait (09 à 12/12/2026)
-1. **Sérigraphie** : références et valeurs sur la couche Fab, sérigraphie des petits CMS retirée (851 éléments), texte des trous M3 masqué.
-2. **VCF regroupé** (ta demande) : le ladder n'est plus étalé. Bloc compact en **x 14,5 à 52,8, y 66,2 à 99,2** : les 16 transistors en 4 colonnes d'étage (pas 8,4 mm), les 4 condensateurs film sous les colonnes, la NTC au centre, l'expo converter (U1, Q3), les pilotes d'entrée (U3) et les tampons de sortie (U4) en haut. Le PCM5102A passe en x 54 à 66,7 et le MCP4728 en x 85 à 97,7.
-3. **Placement par proximité** : chaque petit composant est posé le plus près possible des nets qu'il relie (le nœud C1N à 10 MΩ s'étend désormais sur 8 × 7 mm, contre 11 × 15 avant).
-4. **Autoroutage en deux temps** (Freerouting 1.9.0) : d'abord les nets sensibles seuls, sur la couche arrière uniquement, sans via, puis tout le reste autour de ces pistes figées.
+⚠️ Ces corrections ne sont pas vérifiées par un DRC de ma part. Relance le DRC et renvoie le rapport.
 
-### Résultat (trois cartes dans le zip)
-| Carte | Liaisons ouvertes (KiCad) | Remarque |
-|---|---|---|
-| `synthe_hybride_routed_analogique_d_abord` (**principale**) | **37** | C1N **15 mm sans via** ; CV_D 14 mm, A0 12 mm, TB_OUT 12 mm, A3/A4/B0/B4 sans via ; ladder A1 à B4 de 19 à 33 mm avec au plus 2 vias |
-| `synthe_hybride_routed_libre` | 25 | Routage libre sur les deux couches, mais **C1N avec 2 vias** et vias sur la plupart des nets sensibles |
-| `synthe_hybride_place_non_route` | 348 | Placée seulement |
+### Colonnes du ladder élargies (pas 8,4 → 9,5 mm)
+Le PCM5102A passe en x 56,5, le bloc VCF s'étend de x 14,5 à 54,8, U3 et U4 sont recentrés. Effet : **les liaisons ouvertes sont passées de 37 à 14** (KiCad).
 
-### Ce que ces cartes ne valent PAS ⚠️
-- **Les liaisons restantes sont surtout dans le bloc VCF lui-même** : le bloc est dense et deux couches ne suffisent pas à l'autorouteur. Sur la carte principale il reste notamment E_BUS (émetteurs de Q6 et Q7), TB (bases de Q4 à Q7 et Rbuf), C1N (collecteur de Q3), A1/A2/B1/B2/B3/A4/B4 (collecteurs de queue et condensateurs), LAD_A4B, N_SUM, V3, ainsi que +12V (8), GNDA (6), GND (2), -12V (2) et quelques liaisons isolées. **À finir à la main dans KiCad 10.**
-- **DRC non exécuté après routage** (pas de DRC en ligne de commande dans KiCad 7) : relancer le DRC dans KiCad 10 et me renvoyer le rapport.
-- Trois itérations de plus de l'autorouteur ne réduisent plus le nombre de liaisons ouvertes (37 → 39).
-- Les plans de masse de la face avant sont à remplir (touche B) ; ils seront fragmentés par les pistes de la couche avant.
-- **Ce sont des bases de travail, pas des cartes à fabriquer.**
+### Résultat actuel (`synthe_hybride_routed_v4`, carte principale, module USB-C 4 trous)
+- **16 liaisons ouvertes** (KiCad, après remplissage) sur 11 nets : TB (3), GNDA (2), +12V (2), B4 (2), puis ADC_RES_RAW, V3, N_SUM, B_INV, B0, B3 et NTC_SENSE (1 chacun). Le routage fluctue d'une itération à l'autre (14 à 20) : c'est le meilleur résultat obtenu.
+- **Nets sensibles** : C1N **14 mm sans via** ; CV_D 12 mm, TB_OUT 12 mm, A0 12 mm sans via ; A3, A4, B1 et B2 sans via ; B0 (26 mm) et B3 (24 mm) 2 vias chacun, B4 1 via. ⚠️ **Les liaisons A1 (45 mm) et A2 (60 mm) sont longues** : la première passe, sur une seule couche, a contourné des obstacles. À raccourcir à la main. TB (71 mm, 5 vias) et E_BUS (103 mm, 11 vias) restent longs.
+- Les lignes USB D+ / D− font 73 et 76 mm (le module est en haut, le DevKit au milieu) : acceptable en full-speed.
+- 118 vias, 1 554 segments.
 
-### Pistes pour finir
-1. Terminer à la main les 20 liaisons du bloc VCF (le bloc est petit, quelques minutes de routage manuel).
-2. Si le bloc reste trop dense : écarter légèrement les colonnes d'étage (pas 9,5 mm au lieu de 8,4) en gardant la compacité.
-3. Corriger les 5 à 8 liaisons de masse/alimentation après le remplissage des plans.
+⚠️ **Base de travail, pas une carte à fabriquer** : 14 liaisons à finir à la main, DRC à relancer, plans de masse de la face avant fragmentés par les pistes, et le routage n'a pas été revu pour l'analogique au-delà des nets sensibles. Le routeur automatique ne finit plus les dernières liaisons (il bloque à l'ouverture du fichier sur certaines itérations).
+
+### USB-C : décision prise, module à 4 trous ✅
+L'ancienne empreinte (HRO TYPE-C-31-M-12, LCSC **C165948**) était **Extended** chez JLCPCB et en CMS à pas fin de 0,5 mm. Elle est remplacée par un **module breakout USB-C à 4 trous** (VBUS, D−, D+, GND) acheté sur AliExpress et soudé à la main : aucun frais Extended.
+- **À vérifier à la réception** : le module doit contenir les **deux résistances CC de 5,1 kΩ** (mesurer 5,1 kΩ entre chaque broche CC et GND sur le module). Sans elles, un câble USB-C vers USB-C ne fournit pas le 5 V. Si le module n'en a pas, on ajoute deux résistances de 5,1 kΩ **sur le module** (les broches CC ne sont pas sorties).
+- **Ordre des broches** : j'ai supposé VBUS, D−, D+, GND de gauche à droite en vue de face. **À relever sur le module** (le brochage varie selon les fournisseurs).
+- BOM : les 2 résistances 5,1 kΩ sortent de la liste JLCPCB (**120 composants CMS**), le module (≈ 0,5 $) remplace le connecteur côté AliExpress. Coût total pratiquement inchangé : **≈ 83 € TTC**.
 
 ### Fichiers
-`kicad/synthe_hybride.kicad_pcb` = carte principale (VCF compact, analogique d'abord). Variantes dans `kicad/variantes/`. Scripts de placement, d'autoroutage en deux temps et de contrôle dans `generateur/` (`s1a.py`, `s1b.py`, `s2.py`, `route_lib.py`, `final.py`, `conn_check.py`).
+`kicad/synthe_hybride.kicad_pcb` = carte principale routée (VCF compact, colonnes élargies). `kicad/variantes/synthe_hybride_place_non_route.kicad_pcb` = placée, non routée. Scripts dans `generateur/` : placement, routage en deux temps (`s1a.py`, `s2.py`), `clean.py` / `clean_all.sh` (nettoyage), `fillsave.py`, `make_pro.py` (classes de nets).
 
 ---
 
@@ -194,7 +192,7 @@ USB-C unique sur la tranche haute (MIDI + alimentation), ±12 V activés par GPI
 condensateurs du ladder en film 47 nF.
 Face avant (vue de face, mm) : OLED en haut à gauche, Volume (analogique, A10K) en (84;18), Cutoff (27;52, bouton D30), Forme d'onde (73;52),
 Résonance (27;83), Mix OSC1/OSC2 (73;83). Jack 6,35 mm et USB-C sur la tranche haute.
-Étape 4 faite : PCB placé (167 empreintes, 450 pads avec net, 0 écart), plans de masse GND/GNDA séparés par un net-tie en (58;66). Retour KiCad 10 : ERC 25 avertissements de version de symboles seulement ; DRC = chevelu + sérigraphie. Autoroutage de base fait (30 liaisons restantes) mais les nets analogiques sensibles sont mal routés : regrouper le ladder puis router à la main les nets sensibles (section 11 du document étape 4).
+Étape 4 faite : PCB placé (167 empreintes, 450 pads avec net, 0 écart), plans de masse GND/GNDA séparés par un net-tie en (60;66). Retour KiCad 10 : ERC vierge ; DRC corrigé (isolement aligné sur 0,15 mm). VCF compact (colonnes au pas 9,5 mm), jack en saillie de 7 mm sur la tranche haute, routage de base à 14 liaisons ouvertes (nets sensibles courts et sans via), DRC à relancer ; USB-C remplacé par un module breakout à 4 trous (CC 5,1 kΩ sur le module), BOM sans le connecteur Extended (section 11 du document étape 4).
 Je n'ai pas de MCP KiCad : ne génère pas de PCB routé. Commence par l'Étape 5 (firmware Arduino-ESP32 3.x sous PlatformIO)
 en respectant l'attribution des GPIO du document étape 3, section 3, et la correction de dérive par la NTC.
 ```

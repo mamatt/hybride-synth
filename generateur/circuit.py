@@ -45,11 +45,7 @@ def FLAG(net):
 # =================== 1. ALIMENTATION ===================
 S('alimentation')
 G('USB-C et protection')
-add('J','Connector:USB_C_Receptacle_USB2.0_16P','USB-C (USB 2.0)','Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
-    {'A1':'GND','A12':'GND','B1':'GND','B12':'GND','A4':'VBUS','A9':'VBUS','B4':'VBUS','B9':'VBUS','A5':'CC1','B5':'CC2',
-     'A6':'USB_DP','B6':'USB_DP','A7':'USB_DN','B7':'USB_DN','A8':'NC','B8':'NC','S1':'GND'},hand=True,role='Connecteur USB-C (MIDI + alimentation)')
-R('5.1k','CC1','GND','CC1 pull-down 5,1k')
-R('5.1k','CC2','GND','CC2 pull-down 5,1k')
+HDR(4,['VBUS','USB_DN','USB_DP','GND'],role='Module USB-C 4 trous (VBUS, D-, D+, GND). Les resistances CC 5,1k doivent etre SUR le module',value='USB-C module 4P')
 add('F','Device:Polyfuse','PTC 0.5-0.75A','Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',{'1':'VBUS','2':'VBUS_F'},hand=True,role='Fusible réarmable')
 add('FB','Device:FerriteBead','Ferrite','Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal',{'1':'VBUS_F','2':'+5V_IN'},hand=True,role='Perle ferrite 5V')
 CPOL('100u 16V','+5V_IN','GND',role='Réserve 5V')

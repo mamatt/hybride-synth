@@ -22,4 +22,4 @@ OLED,J6,1,PinHeader_1x04_P2.54mm_Vertical
 PCM5102A in,J9,1,PinSocket_1x06_P2.54mm_Vertical
 PCM5102A out,J10,1,PinSocket_1x03_P2.54mm_Vertical
 PTC 0.5-0.75A,F1,1,C_Disc_D5.0mm_W2.5mm_P5.00mm
-USB-C (USB 2.0),J1,1,USB_C_Receptacle_HRO_TYPE-C-31-M-12
+USB-C module 4P,J1,1,PinHeader_1x04_P2.54mm_Vertical

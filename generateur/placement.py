@@ -29,29 +29,24 @@ holes=ref_by(libid='Mechanical:MountingHole')
 for ref,(x,y) in zip(holes,((96,4),(4,39),(4,96),(96,96))): place(ref,x,y,0,False); occupy(ref)
 # ----- connecteurs sur la tranche haute (face arriere) -----
 j1=ref_by(ref='J1')[0]
-for rot in (0,90,180,270):
-    place(j1,40,3.9,rot,True)
-    a=padpos(FP[j1],'A4')
-    if a and a[1]>3.9+2: break
-b=bbox(FP[j1])
-if b[1]<0: FP[j1].Move(pcbnew.VECTOR2I(0,pcbnew.FromMM(-b[1]+0.05)))
-occupy(j1)
+align_pads(j1,'1','4',(1,0),(36.19,7.0),True); occupy(j1)   # module USB-C 4 trous : 4 broches (pas 2,54) centrees sur x=40, recepteur du module en saillie sur la tranche haute
 j11=ref_by(ref='J11')[0]
-rot=align_pads(j11,'T','S',(0,-1),(68.5,26.7),True,pos=(60,40)); occupy(j11)
+JACK_OVERHANG=7.0   # mm de jack (bague filetee) en dehors du bord haut de la carte
+rot=align_pads(j11,'T','S',(0,-1),(68.5,26.7-JACK_OVERHANG),True,pos=(60,40)); occupy(j11)
 # ----- DevKit, modules (embases sur la face arriere) -----
 align_pads('J3','1','22',(1,0),(23.33,41.0),True); occupy('J3')
 align_pads('J4','1','22',(1,0),(23.33,63.86),True); occupy('J4')
 align_pads('J5','1','8',(0,1),(94,27),True); occupy('J5')
 align_pads('J2','1','5',(0,1),(13.5,15.5),True); occupy('J2')
-align_pads('J9','1','6',(1,0),(54,69),True); occupy('J9')
-align_pads('J10','1','3',(1,0),(54,84.24),True); occupy('J10')
+align_pads('J9','1','6',(1,0),(56.5,69),True); occupy('J9')
+align_pads('J10','1','3',(1,0),(56.5,84.24),True); occupy('J10')
 align_pads('J7','1','6',(1,0),(85,69),True); occupy('J7')
 align_pads('J8','1','4',(1,0),(85,84.24),True); occupy('J8')
-align_pads('NT1','1','2',(0,1),(58.0,65.9),True); occupy('NT1')
+align_pads('NT1','1','2',(0,1),(60.0,65.9),True); occupy('NT1')
 align_pads('U6','1','8',(0,1),(12.5,70.5),True); occupy('U6')
 
 # ===== BLOC VCF COMPACT (expo converter + ladder + tampons), face arriere =====
-XS=[22.8,31.4,40.0,48.6]
+XS=[22.8,32.3,41.8,51.3]
 LAD={1:('Q12','Q13'),2:('Q14','Q15'),3:('Q16','Q17'),4:('Q18','Q19')}
 TAIL={1:('Q4','Q5'),2:('Q6','Q7'),3:('Q8','Q9'),4:('Q10','Q11')}
 CAPS=['C27','C28','C29','C30']
@@ -62,11 +57,11 @@ for n in (1,2,3,4):
     place(TAIL[n][0],x,83.2,0,True); occupy(TAIL[n][0])
     place(TAIL[n][1],x,87.2,0,True); occupy(TAIL[n][1])
     align_pads(CAPS[n-1],'1','2',(1,0),(x-2.5,91.1),True); occupy(CAPS[n-1])
-align_pads('RT1','1','2',(0,1),(36.0,80.0),True); occupy('RT1')
+align_pads('RT1','1','2',(0,1),(37.0,80.0),True); occupy('RT1')
 place('U1',18.8,69.4,0,True); occupy('U1')
 place('Q3',18.8,77.0,0,True); occupy('Q3')
-place('U3',31.0,69.0,0,True); occupy('U3')
-place('U4',46.5,69.0,0,True); occupy('U4')
+place('U3',32.0,69.0,0,True); occupy('U3')
+place('U4',47.0,69.0,0,True); occupy('U4')
 # ----- packer -----
 def free(b,zone,margin=0.35):
     if b[0]<zone[0] or b[1]<zone[1] or b[2]>zone[2] or b[3]>zone[3]: return False
@@ -92,7 +87,7 @@ def pack(ref,zones,step=0.6,back=True):
 Z_PWL=(2.5,10,10.8,37); Z_POW=(11,10,34,37); Z_TOPR=(75,22,98,37)
 Z_LEFT=(2.5,38,14.5,66); Z_RIGHT=(85.5,38,98,66)
 Z_MID=(16,42.5,84.5,62.5)
-Z_V=(14.5,66.2,52.8,99.2); Z_R=(53,67,98,99.2); Z_ANALL=(2.5,67,98,99.2)
+Z_V=(14.5,66.2,54.8,99.2); Z_R=(55,67,98,99.2); Z_ANALL=(2.5,67,98,99.2)
 order=[ # (refs, zones)
  (['C1','C5'],[Z_PWL]),
  (['F1','FB1','D1'],[Z_POW]),
@@ -201,11 +196,11 @@ for role,(x,y) in POTS.items():
 text(27,52,'Cutoff (bouton D30)',pcbnew.Dwgs_User,1.2); text(73,52,'Forme d onde',pcbnew.Dwgs_User,1.2); text(27,83,'Resonance',pcbnew.Dwgs_User,1.2); text(73,83,'Mix OSC1/OSC2',pcbnew.Dwgs_User,1.2); text(84,18,'Volume',pcbnew.Dwgs_User,1.2)
 rect(6.5,6.3,33.8,34.1); text(20,20,'OLED 0.96 (face avant)',pcbnew.Dwgs_User,1.2)
 rect(15.4,39.7,84.6,65.1); text(50,52,'DevKit ESP32-S3 (face arriere, survol 8.5 mm)',pcbnew.Dwgs_User,1.2)
-rect(52,67.7,84,85.5); text(68,76,'PCM5102A (approx.)',pcbnew.Dwgs_User,1.2)
+rect(54.5,67.7,84.4,85.5); text(69,76,'PCM5102A (approx.)',pcbnew.Dwgs_User,1.2)
 rect(84.5,67.7,98.5,85.5); text(91.5,76,'MCP4728 (approx.)',pcbnew.Dwgs_User,1.2)
-rect(14.5,66.2,52.8,99.2); text(33,100.6,'BLOC VCF COMPACT (expo + ladder)',pcbnew.Dwgs_User,1.2)
+rect(14.5,66.2,54.8,99.2); text(33,100.6,'BLOC VCF COMPACT (expo + ladder)',pcbnew.Dwgs_User,1.2)
 rect(12,10,36,36); text(24,23,'DC-DC (approx.)',pcbnew.Dwgs_User,1.2)
-text(40,-2,'USB-C (tranche haute)',pcbnew.Dwgs_User,1.2); text(60,-2,'Jack 6.35 (tranche haute)',pcbnew.Dwgs_User,1.2)
+text(40,-2,'Module USB-C 4 trous (tranche haute)',pcbnew.Dwgs_User,1.2); text(60,-9,'Jack 6.35 (depasse de 7 mm)',pcbnew.Dwgs_User,1.2)
 text(50,102,'ZONE ANALOGIQUE (y>67) - GNDA',pcbnew.Dwgs_User,1.2); text(50,-5,'ZONE NUMERIQUE / ALIM (y<67) - GND',pcbnew.Dwgs_User,1.2)
 # ----- controle de chevauchement -----
 refsl=list(FP.keys()); boxes={r:bbox(FP[r]) for r in refsl if not r.startswith('RV')}
@@ -234,7 +229,7 @@ def zone(netname,pts,layer=pcbnew.F_Cu):
     ol=pcbnew.SHAPE_LINE_CHAIN()
     for x,y in pts: ol.Append(V(x,y))
     ol.SetClosed(True); z.Outline().AddOutline(ol)
-    z.SetMinThickness(pcbnew.FromMM(0.25)); z.SetLocalClearance(pcbnew.FromMM(0.3)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+    z.SetMinThickness(pcbnew.FromMM(0.25)); z.SetLocalClearance(pcbnew.FromMM(0.3)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     board.Add(z); return z
 zone('GNDA',[(0.4,36),(15.0,36),(15.0,66.7),(99.6,66.7),(99.6,99.6),(0.4,99.6)])
 zone('GND',[(0.4,0.4),(99.6,0.4),(99.6,65.9),(15.6,65.9),(15.6,35.4),(0.4,35.4)])

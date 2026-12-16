@@ -25,6 +25,18 @@ for t in b.GetTracks():
     else:
         l='F' if t.GetLayer()==pcbnew.F_Cu else 'B'
         uni(key(t.GetStart(),l),key(t.GetEnd(),l))
+# extremites de pistes -> pastilles du meme net (test geometrique, comme KiCad)
+padobjs=collections.defaultdict(list)
+for fp in b.GetFootprints():
+    for pd in fp.Pads():
+        if pd.GetNetname(): padobjs[pd.GetNetname()].append((fp,pd))
+for t in b.GetTracks():
+    if t.Type()!=pcbnew.PCB_TRACE_T: continue
+    l='F' if t.GetLayer()==pcbnew.F_Cu else 'B'
+    for p in (t.GetStart(),t.GetEnd()):
+        for fp,pd in padobjs.get(t.GetNetname(),[]):
+            if pd.GetLayerSet().Contains(t.GetLayer()) and pd.HitTest(p,pcbnew.FromMM(0.01)):
+                uni(key(p,l),key(pd.GetPosition(),l))
 # zones (plan F.Cu rempli suppose conducteur sur tout le polygone)
 for z in b.Zones():
     net=z.GetNetname(); ol=z.Outline()
