@@ -38,11 +38,11 @@ align_pads('J3','1','22',(1,0),(23.33,41.0),True); occupy('J3')
 align_pads('J4','1','22',(1,0),(23.33,63.86),True); occupy('J4')
 align_pads('J5','1','8',(0,1),(94,27),True); occupy('J5')
 align_pads('J2','1','5',(0,1),(13.5,15.5),True); occupy('J2')
-align_pads('J9','1','6',(1,0),(56.5,69),True); occupy('J9')
-align_pads('J10','1','3',(1,0),(56.5,84.24),True); occupy('J10')
+align_pads('J9','1','6',(1,0),(56.5,71.0),True); occupy('J9')
+align_pads('J10','1','3',(1,0),(56.5,86.24),True); occupy('J10')
 align_pads('J7','1','6',(1,0),(85,69),True); occupy('J7')
 align_pads('J8','1','4',(1,0),(85,84.24),True); occupy('J8')
-align_pads('NT1','1','2',(0,1),(60.0,65.9),True); occupy('NT1')
+align_pads('RZ1','1','2',(0,1),(60.0,66.4),True); occupy('RZ1')
 align_pads('U6','1','8',(0,1),(12.5,70.5),True); occupy('U6')
 
 # ===== BLOC VCF COMPACT (expo converter + ladder + tampons), face arriere =====
@@ -103,7 +103,7 @@ tps=[p['ref'] for p in C.parts if p['libid']=='Connector:TestPoint']
 # ===== placement conscient des connexions (analogique) =====
 import collections, math
 GLOBALNETS={'GND','GNDA','+12V','-12V','+3V3','+3V3_POT','+5V_IN','+5V_SW','+5V_DK','VBUS','VBUS_F','+12V_RAW','-12V_RAW'}
-PLACED=set(['J1','J2','J3','J4','J5','J6','J7','J8','J9','J10','J11','U6','U1','U3','U4','Q3','RT1','NT1']+[r for r in FP if r.startswith('RV') or r.startswith('H')]+[q for n in LAD for q in LAD[n]+TAIL[n]]+CAPS)
+PLACED=set(['J1','J2','J3','J4','J5','J6','J7','J8','J9','J10','J11','U6','U1','U3','U4','Q3','RT1','RZ1']+[r for r in FP if r.startswith('RV') or r.startswith('H')]+[q for n in LAD for q in LAD[n]+TAIL[n]]+CAPS)
 PART={p['ref']:p for p in C.parts}
 SENSF=set(['C1N','TB_OUT','TB','E_BUS','CV_D','A0','B0','A1','B1','A2','B2','A3','B3','A4','B4'])
 def padxy(ref,pad):
@@ -196,7 +196,7 @@ for role,(x,y) in POTS.items():
 text(27,52,'Cutoff (bouton D30)',pcbnew.Dwgs_User,1.2); text(73,52,'Forme d onde',pcbnew.Dwgs_User,1.2); text(27,83,'Resonance',pcbnew.Dwgs_User,1.2); text(73,83,'Mix OSC1/OSC2',pcbnew.Dwgs_User,1.2); text(84,18,'Volume',pcbnew.Dwgs_User,1.2)
 rect(6.5,6.3,33.8,34.1); text(20,20,'OLED 0.96 (face avant)',pcbnew.Dwgs_User,1.2)
 rect(15.4,39.7,84.6,65.1); text(50,52,'DevKit ESP32-S3 (face arriere, survol 8.5 mm)',pcbnew.Dwgs_User,1.2)
-rect(54.5,67.7,84.4,85.5); text(69,76,'PCM5102A (approx.)',pcbnew.Dwgs_User,1.2)
+rect(54.5,69.7,84.4,87.5); text(69,76,'PCM5102A (approx.)',pcbnew.Dwgs_User,1.2)
 rect(84.5,67.7,98.5,85.5); text(91.5,76,'MCP4728 (approx.)',pcbnew.Dwgs_User,1.2)
 rect(14.5,66.2,54.8,99.2); text(33,100.6,'BLOC VCF COMPACT (expo + ladder)',pcbnew.Dwgs_User,1.2)
 rect(12,10,36,36); text(24,23,'DC-DC (approx.)',pcbnew.Dwgs_User,1.2)
@@ -231,9 +231,11 @@ def zone(netname,pts,layer=pcbnew.F_Cu):
     ol.SetClosed(True); z.Outline().AddOutline(ol)
     z.SetMinThickness(pcbnew.FromMM(0.25)); z.SetLocalClearance(pcbnew.FromMM(0.3)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     board.Add(z); return z
-zone('GNDA',[(0.4,36),(15.0,36),(15.0,66.7),(99.6,66.7),(99.6,99.6),(0.4,99.6)])
-zone('GND',[(0.4,0.4),(99.6,0.4),(99.6,65.9),(15.6,65.9),(15.6,35.4),(0.4,35.4)])
-board.SetCopperLayerCount(2)
+POLY_A=[(0.4,36),(15.0,36),(15.0,67.4),(99.6,67.4),(99.6,99.6),(0.4,99.6)]
+POLY_D=[(0.4,0.4),(99.6,0.4),(99.6,67.0),(15.6,67.0),(15.6,35.4),(0.4,35.4)]
+zone('GNDA',POLY_A,pcbnew.In1_Cu); zone('GND',POLY_D,pcbnew.In1_Cu)
+zone('+12V',POLY_A,pcbnew.In2_Cu); zone('+3V3',POLY_D,pcbnew.In2_Cu)
+board.SetCopperLayerCount(4)
 board.GetDesignSettings().SetAuxOrigin(V(0,100))
 # ----- export des positions -----
 import json as _j

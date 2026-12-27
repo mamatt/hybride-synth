@@ -1,317 +1,55 @@
-(kicad_sch
-	(version 20260306)
-	(generator "eeschema")
-	(generator_version "10.0")
-	(uuid "2bd36f25-7316-42bb-85cc-74bd2c8c1870")
-	(paper "A3")
-	(title_block
-		(title "Synthe hybride ESP32-S3 - ladder Moog et VCA analogiques")
-		(date "2026-12-04")
-		(rev "A")
-		(company "Etape 3 - schema")
-	)
-	(lib_symbols)
-	(text "Commande de courant des OTA (LM358)"
-		(exclude_from_sim no)
-		(at 268.32 76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "099771d4-00a3-4eee-9456-d9bb108e8fea")
-	)
-	(text "Gain, OTA (VCA + résonance), sortie jack 6,35"
-		(exclude_from_sim no)
-		(at 206.32 76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "319e8d15-8a76-472d-a08f-ca3eda6f5a7a")
-	)
-	(text "Expo converter, queues, ladder 4 étages, entrée différentielle, tampons"
-		(exclude_from_sim no)
-		(at 144.32 76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "643c4a45-2e1f-43e4-9ad9-473bd0f2294c")
-	)
-	(text "USB-C, protection, interrupteur ±12 V, filtres, masses"
-		(exclude_from_sim no)
-		(at 20.32 76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "6be88114-33da-4134-9f43-e7ca5aecea57")
-	)
-	(text "DevKit ESP32-S3, modules DAC/CV/OLED, potentiomètres, NTC"
-		(exclude_from_sim no)
-		(at 82.32 76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "957d93ff-5a20-4e2c-859b-8c0a2dfd8de4")
-	)
-	(text "Synthe hybride : DCO numeriques ESP32-S3, VCF ladder a transistors, VCA a OTA, USB-C unique (MIDI + alimentation)"
-		(exclude_from_sim no)
-		(at 20.32 30.48 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "f2bd1e98-a07e-403c-a85e-4d929a8e2ec7")
-	)
-	(sheet
-		(at 20.32 50.8)
-		(size 45.72 20.32)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "2df666fa-cced-48cf-b496-dc48fb086c8d")
-		(property "Sheetname" "Alimentation"
-			(at 20.32 50.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "alimentation.kicad_sch"
-			(at 20.32 71.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "synthe_hybride"
-				(path "/2bd36f25-7316-42bb-85cc-74bd2c8c1870"
-					(page "2")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 144.32 50.8)
-		(size 45.72 20.32)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "3ea80e55-79dc-4983-958c-19411d4bc306")
-		(property "Sheetname" "Expo_Ladder"
-			(at 144.32 50.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "expo_ladder.kicad_sch"
-			(at 144.32 71.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "synthe_hybride"
-				(path "/2bd36f25-7316-42bb-85cc-74bd2c8c1870"
-					(page "4")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 206.32 50.8)
-		(size 45.72 20.32)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "6d0dbfef-f18c-4aa7-893c-ccddc03abb04")
-		(property "Sheetname" "Sortie_VCA"
-			(at 206.32 50.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "sortie_vca.kicad_sch"
-			(at 206.32 71.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "synthe_hybride"
-				(path "/2bd36f25-7316-42bb-85cc-74bd2c8c1870"
-					(page "5")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 82.32 50.8)
-		(size 45.72 20.32)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "b1160399-bcea-4847-859d-3a56669716b7")
-		(property "Sheetname" "MCU_UI"
-			(at 82.32 50.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "mcu_ui.kicad_sch"
-			(at 82.32 71.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "synthe_hybride"
-				(path "/2bd36f25-7316-42bb-85cc-74bd2c8c1870"
-					(page "3")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 268.32 50.8)
-		(size 45.72 20.32)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "f85080c6-842b-4c8c-9e50-8eeb46618ad3")
-		(property "Sheetname" "Commande_Iabc"
-			(at 268.32 50.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "iabc.kicad_sch"
-			(at 268.32 71.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "synthe_hybride"
-				(path "/2bd36f25-7316-42bb-85cc-74bd2c8c1870"
-					(page "6")
-				)
-			)
-		)
-	)
-	(sheet_instances
-		(path "/"
-			(page "1")
-		)
-	)
-	(embedded_fonts no)
+(kicad_sch (version 20230121) (generator eeschema)
+
+  (uuid 36ba76a6-1636-4e5c-99b2-8bde81662041)
+
+  (paper "A3")
+
+  (title_block (title "Synthe hybride ESP32-S3 - ladder Moog et VCA analogiques") (date "2026-12-04") (rev "A") (company "Etape 3 - schema"))
+
+  (lib_symbols
+  )
+
+  (text "Synthe hybride : DCO numeriques ESP32-S3, VCF ladder a transistors, VCA a OTA, USB-C unique (MIDI + alimentation)" (at 20.32 30.48 0) (effects (font (size 2.5 2.5) bold) (justify left bottom)) (uuid d7c1f619-1cba-4f7a-ba87-38323bf252d6))
+  (sheet (at 20.32 50.8) (size 45.72 20.32) (fields_autoplaced)
+    (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0))
+    (uuid d908beec-9c50-4dc0-af6f-c7c617d13bdd)
+    (property "Sheetname" "Alimentation" (at 20.32 50.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "alimentation.kicad_sch" (at 20.32 71.88 0) (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "synthe_hybride" (path "/36ba76a6-1636-4e5c-99b2-8bde81662041" (page "2"))))
+  )
+  (text "USB-C, protection, interrupteur ±12 V, filtres, masses" (at 20.32 76 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid 95e7a49b-7f07-4cf8-88b3-94d03614ad21))
+  (sheet (at 82.32 50.8) (size 45.72 20.32) (fields_autoplaced)
+    (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0))
+    (uuid 68cbe4b9-09a4-4eda-9bfb-46731e6ed3a2)
+    (property "Sheetname" "MCU_UI" (at 82.32 50.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "mcu_ui.kicad_sch" (at 82.32 71.88 0) (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "synthe_hybride" (path "/36ba76a6-1636-4e5c-99b2-8bde81662041" (page "3"))))
+  )
+  (text "DevKit ESP32-S3, modules DAC/CV/OLED, potentiomètres, NTC" (at 82.32 76 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid c7a3d8d5-3e0d-453c-8784-6d833e134ec6))
+  (sheet (at 144.32 50.8) (size 45.72 20.32) (fields_autoplaced)
+    (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0))
+    (uuid 89f04bff-2c1e-488a-8d5b-5339d01921ad)
+    (property "Sheetname" "Expo_Ladder" (at 144.32 50.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "expo_ladder.kicad_sch" (at 144.32 71.88 0) (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "synthe_hybride" (path "/36ba76a6-1636-4e5c-99b2-8bde81662041" (page "4"))))
+  )
+  (text "Expo converter, queues, ladder 4 étages, entrée différentielle, tampons" (at 144.32 76 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid 3b8ce4b4-c5f3-414d-a902-7ba0849bd54d))
+  (sheet (at 206.32 50.8) (size 45.72 20.32) (fields_autoplaced)
+    (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0))
+    (uuid d8ef6964-13bb-4d2a-adde-0c6d085c016b)
+    (property "Sheetname" "Sortie_VCA" (at 206.32 50.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "sortie_vca.kicad_sch" (at 206.32 71.88 0) (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "synthe_hybride" (path "/36ba76a6-1636-4e5c-99b2-8bde81662041" (page "5"))))
+  )
+  (text "Gain, OTA (VCA + résonance), sortie jack 6,35" (at 206.32 76 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid 3fff6820-0954-4f1d-8d74-da0bd0f28d91))
+  (sheet (at 268.32 50.8) (size 45.72 20.32) (fields_autoplaced)
+    (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0))
+    (uuid 7832061e-bea8-4744-b06f-c355288925a9)
+    (property "Sheetname" "Commande_Iabc" (at 268.32 50.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "iabc.kicad_sch" (at 268.32 71.88 0) (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances (project "synthe_hybride" (path "/36ba76a6-1636-4e5c-99b2-8bde81662041" (page "6"))))
+  )
+  (text "Commande de courant des OTA (LM358)" (at 268.32 76 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid c6276411-c351-4a86-a668-bf5ecddfe73c))
+
+  (sheet_instances (path "/" (page "1")))
 )

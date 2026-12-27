@@ -22,12 +22,13 @@ def export_dsn(b,path,mode,fix_nets=None,keepout=False):
     pcbnew.ExportSpecctraDSN(b,path)
     s=open(path).read()
     if keepout:
-        k='    (keepout "" (polygon F.Cu 0 100300 -60300 199700 -60300 199700 -159700 100300 -159700))\n'
+        k=''.join('    (keepout "" (polygon %s 0 100300 -60300 199700 -60300 199700 -159700 100300 -159700))\n'%l for l in ('F.Cu','In1.Cu','In2.Cu'))
         i=s.index('    (via ')
         s=s[:i]+k+s[i:]
     a=s.index('    (class kicad_default'); e=s.index('  (wiring')
     nets=re.search(r'\(class kicad_default "" (.*?)\n      \(circuit',s[a:e],re.S).group(1).split()
-    def cls(name,ns,w,c): return f'    (class {name} "" {" ".join(ns)}\n      (circuit\n        (use_via Via[0-1]_600:300_um)\n      )\n      (rule\n        (width {w})\n        (clearance {c})\n      )\n    )\n'
+    vname=re.search(r'\(via "?(Via\[[^"\s)]+)"?\)',s).group(1)
+    def cls(name,ns,w,c): return f'    (class {name} "" {" ".join(ns)}\n      (circuit\n        (use_via {vname})\n      )\n      (rule\n        (width {w})\n        (clearance {c})\n      )\n    )\n'
     if mode=='sens':
         new=cls('kicad_default',nets,200,250.1)+'  )\n'
     else:
@@ -61,7 +62,7 @@ def import_ses(b,ses,lock_nets=None):
             if not isinstance(el,list): continue
             if el[0]=='wire':
                 path=[x for x in el if isinstance(x,list) and x[0]=='path'][0]
-                layer={'F.Cu':pcbnew.F_Cu,'B.Cu':pcbnew.B_Cu}[val(path[1])]; w=float(path[2])
+                layer={'F.Cu':pcbnew.F_Cu,'B.Cu':pcbnew.B_Cu,'In1.Cu':pcbnew.In1_Cu,'In2.Cu':pcbnew.In2_Cu}[val(path[1])]; w=float(path[2])
                 pts=[(float(path[i]),float(path[i+1])) for i in range(3,len(path),2)]
                 for (x1,y1),(x2,y2) in zip(pts,pts[1:]):
                     if (round(x1/10.0),round(y1/10.0))==(round(x2/10.0),round(y2/10.0)): continue

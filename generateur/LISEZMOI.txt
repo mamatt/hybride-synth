@@ -5,3 +5,4 @@ Generateur (Etapes 3 et 4) - SOURCE UNIQUE : circuit.py
   Particularites : l'API ImportSpecctraSES de KiCad 7 refuse un fichier hors interface (import ecrit a la main, route_lib.py) ; segments < 1 micron supprimes ; une carte pcbnew par processus (les objets deviennent invalides apres Remove).
   Freerouting bloque parfois a l'ouverture du DSN sur des cartes deja routees : relancer avec un autre nombre de passes, ou nettoyer d'abord.
 - strip_silk.py : retire la serigraphie des petits CMS. conn_check.py : liaisons manquantes par net (test geometrique des pastilles).
+4 couches : In1 = plans GND/GNDA, In2 = plans +3V3/+12V. s2.py conserve les plans dans le DSN. clean.py : mode stub ou via (un processus par passe).

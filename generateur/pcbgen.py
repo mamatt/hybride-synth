@@ -7,6 +7,7 @@ OX,OY=100.0,60.0          # decalage de la carte dans la page KiCad
 def V(x,y): return pcbnew.VECTOR2I(pcbnew.FromMM(OX+x),pcbnew.FromMM(OY+y))
 def mm(v): return pcbnew.ToMM(v)
 board=pcbnew.BOARD()
+board.SetCopperLayerCount(4)
 # ---------- nets ----------
 netinfo={}
 def getnet(name):

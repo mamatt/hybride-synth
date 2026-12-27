@@ -17,7 +17,7 @@ def G(g):
 def ref(prefix):
     _cnt[prefix]=_cnt.get(prefix,0)+1
     return f'{prefix}{_cnt[prefix]}'
-LCSC={'10k':'C25804','5.1k':'C23186','10M':'C7250','100':'C22775','1k':'C21190','100k':'C25803','4.7k':'C23162','22k':'C31850','20k':'C4184','68k':'','330':'',
+LCSC={'0':'C21189','10k':'C25804','5.1k':'C23186','10M':'C7250','100':'C22775','1k':'C21190','100k':'C25803','4.7k':'C23162','22k':'C31850','20k':'C4184','68k':'','330':'',
       '100n':'C14663','1u':'C15849','10u':'C15850','1n':'C1588','100p':'C14858'}
 def add(prefix,libid,value,fp,pins,lcsc='',hand=False,role='',nobom=False,refname=None):
     r=refname or ref(prefix)
@@ -67,7 +67,7 @@ C('10u','+12V_RAW','GND','Découplage sortie module +12V'); C('10u','GND','-12V_
 CPOL('47u 25V','+12V','GNDA',role='Réserve +12V'); C('10u','+12V','GNDA','Découplage +12V'); C('100n','+12V','GNDA','Découplage +12V')
 CPOL('47u 25V','GNDA','-12V',role='Réserve -12V'); C('10u','GNDA','-12V','Découplage -12V'); C('100n','GNDA','-12V','Découplage -12V')
 G('Masses et points de test')
-add('NT','Device:NetTie_2','NetTie GND-GNDA','NetTie:NetTie-2_SMD_Pad0.5mm',{'1':'GND','2':'GNDA'},role='Point de jonction unique des masses',nobom=True)
+add('R','Device:R','0','Resistor_SMD:R_0603_1608Metric',{'1':'GND','2':'GNDA'},'C21189',role='Liaison 0 ohm unique entre GND et GNDA (point de jonction des masses)',refname='RZ1')
 TP('+12V','TP +12V'); TP('-12V','TP -12V'); TP('GNDA','TP GNDA'); TP('+3V3','TP 3V3')
 for n in ('+12V','-12V','GND','GNDA','+3V3'): FLAG(n)
 for i in range(4): add('H','Mechanical:MountingHole','M3','MountingHole:MountingHole_3.2mm_M3',{},hand=True,role='Trou de fixation M3',nobom=True)

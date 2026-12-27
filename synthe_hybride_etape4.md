@@ -176,6 +176,39 @@ L'ancienne empreinte (HRO TYPE-C-31-M-12, LCSC **C165948**) était **Extended** 
 - **Ordre des broches** : j'ai supposé VBUS, D−, D+, GND de gauche à droite en vue de face. **À relever sur le module** (le brochage varie selon les fournisseurs).
 - BOM : les 2 résistances 5,1 kΩ sortent de la liste JLCPCB (**120 composants CMS**), le module (≈ 0,5 $) remplace le connecteur côté AliExpress. Coût total pratiquement inchangé : **≈ 83 € TTC**.
 
+### Troisième DRC (`DRC_ca3447.rpt`, 321 violations) : lecture
+| Violation | Nombre | Cause | Action |
+|---|---|---|---|
+| `clearance` | 314 | **Ton projet exige encore 0,20 mm** (« isolement 0,2000 mm » sur les 314) alors que la carte est routée à 0,15 mm (réel de 0,150 à 0,199 mm, médiane 0,169). La règle `Default` à 0,15 mm du `.kicad_pro` fourni n'est pas appliquée : le projet ouvert est probablement l'ancien | Dans KiCad : *Configuration de la carte → Règles de conception → Classes de nets → Default → Isolement 0,15 mm* (ou utiliser le `.kicad_pro` du zip, à côté du `.kicad_pcb`). Ce ne sont pas des courts-circuits. 215 sont pastille-piste, 51 piste-piste, 43 piste-via |
+| `shorting_items` | 1 | **Réel** : une piste de LAD_B4B passe sous le polygone du net-tie NT1 (non connu du routeur) | Remplacer NT1 par une **résistance 0 Ω 0603** (Basic ⚠️ C21189 de mémoire) ou écarter la piste |
+| `via_dangling` | 3 | Vias B0, B3, B4 connectés sur une seule couche (restes de routage) | Retirer ces vias |
+| `unconnected_items` | 16 | Liaisons restantes | |
+| `silk_edge_clearance` | 2 | Sérigraphie du jack qui déborde de la carte (normal, il est en saillie) | Retirer la sérigraphie de J11 |
+| `silk_over_copper` | 1 | Texte « K » de D1 | Retirer |
+
+### 4 couches : oui, ce serait nettement plus simple ✅ (mais pas au même prix)
+- **Prix** ⚠️ : les 2 $ des 5 cartes ne valent que pour le **2 couches** en 100 × 100 mm ; les 4 couches à 2 $ sont limités au **50 × 50 mm**. Pour 100 × 100 mm, un témoignage de forum donne **environ 7 $** les 5 cartes en 4 couches (à vérifier sur le devis JLCPCB). Surcoût estimé : **+ 5 $**, soit environ **+ 4,5 € sur les ≈ 83 €**.
+- **Assemblage Economic** : accepte **2, 4 et 6 couches** (page JLCPCB des capacités). Un témoignage de forum indique que l'Economic en 4 couches n'existe qu'en **vert** ⚠️.
+- **Intérêt ici** : les deux couches internes portent les **plans de masse (GND et GNDA séparés) et les alimentations (+12V, −12V, +3V3)**. Environ 150 pastilles de masse et d'alimentation se connectent alors par un via au plan, au lieu d'être routées. Les deux couches externes ne servent plus qu'aux ~90 signaux. Les liaisons d'alimentation et de masse de la liste des liaisons ouvertes disparaissent, les isolements sont moins tendus, le bloc VCF peut avoir sa masse GNDA continue juste dessous (meilleur pour le bruit), et les retours de courant sont courts.
+- **Recommandation** : passer en 4 couches (empilement 1,6 mm standard JLCPCB : signal / GND-GNDA / alimentations / signal).
+
+### Passage en 4 couches réalisé (version v5, carte principale) ✅
+**Empilement** : F.Cu (signaux, potentiomètres, OLED) / In1.Cu (plans **GND** et **GNDA**) / In2.Cu (plans **+3V3** au-dessus de la zone numérique, **+12V** au-dessus de la zone analogique) / B.Cu (composants CMS et signaux). Le −12V reste routé en pistes.
+
+**Changements**
+- Le net-tie NT1 (cause du court-circuit) est remplacé par une **résistance 0 Ω 0603 (RZ1)**, placée en (60 ; 66,4) à cheval sur la séparation GND / GNDA (C21189 ⚠️ de mémoire, à confirmer en Basic).
+- La séparation des plans passe en y ≈ 67. Les embases du PCM5102A descendent à y = 71 et 86,24.
+- Classes de nets : Default 0,15 mm, Alim 0,2 mm, Analogique_sensible 0,25 mm.
+- Vias isolés et bouts de piste retirés, sérigraphie de J11 et D1 retirée.
+
+**Résultat** : **23 liaisons ouvertes** selon KiCad 7. Ma vérification géométrique n'en identifie que 13 (GND 3, GNDA 3, +3V3, V3, B0, OUT_BUF, VCA_IN, EN_RAIL, IA_OUT) ; l'écart vient probablement de liaisons via-vers-plan que mon contrôle suppose faites. **Le DRC de KiCad 10 fait foi.** C1N 15 mm sans via ; CV_D, TB_OUT et A0 12 mm sans via ; A1 (47 mm), B1 (42 mm), TB (113 mm) et E_BUS (84 mm) restent longs. 162 vias. La distance de piste totale passe de 5 353 mm (2 couches) à 3 873 mm.
+
+**Ce que le 4 couches n'a pas réglé** : le routeur automatique n'atteint toujours pas 100 % (les itérations supplémentaires ne l'améliorent pas). Les liaisons restantes sont à finir à la main.
+
+**À faire dans KiCad 10** : ouvrir le nouveau projet **complet** (le `.kicad_pro` à côté du `.kicad_pcb`), vérifier *Configuration de la carte → Classes de nets → Default → Isolement 0,15 mm*, appuyer sur **B** pour remplir les zones, puis lancer le DRC.
+
+**Coût** : PCB 4 couches retenu à 10 $ (au lieu de 5 $), soit environ **89 € TTC** pour 1 synthé (fourchette 77 à 118 €). À la commande : 4 couches, 1,6 mm, côté d'assemblage **Bottom**, vérifier les options disponibles en Economic (couleur verte ⚠️).
+
 ### Fichiers
 `kicad/synthe_hybride.kicad_pcb` = carte principale routée (VCF compact, colonnes élargies). `kicad/variantes/synthe_hybride_place_non_route.kicad_pcb` = placée, non routée. Scripts dans `generateur/` : placement, routage en deux temps (`s1a.py`, `s2.py`), `clean.py` / `clean_all.sh` (nettoyage), `fillsave.py`, `make_pro.py` (classes de nets).
 
@@ -193,6 +226,7 @@ condensateurs du ladder en film 47 nF.
 Face avant (vue de face, mm) : OLED en haut à gauche, Volume (analogique, A10K) en (84;18), Cutoff (27;52, bouton D30), Forme d'onde (73;52),
 Résonance (27;83), Mix OSC1/OSC2 (73;83). Jack 6,35 mm et USB-C sur la tranche haute.
 Étape 4 faite : PCB placé (167 empreintes, 450 pads avec net, 0 écart), plans de masse GND/GNDA séparés par un net-tie en (60;66). Retour KiCad 10 : ERC vierge ; DRC corrigé (isolement aligné sur 0,15 mm). VCF compact (colonnes au pas 9,5 mm), jack en saillie de 7 mm sur la tranche haute, routage de base à 14 liaisons ouvertes (nets sensibles courts et sans via), DRC à relancer ; USB-C remplacé par un module breakout à 4 trous (CC 5,1 kΩ sur le module), BOM sans le connecteur Extended (section 11 du document étape 4).
+DERNIER ÉTAT : PCB passé en 4 couches (In1 = GND/GNDA, In2 = +3V3/+12V), RZ1 0 ohm à la place du net-tie, 23 liaisons ouvertes, isolement 0,15 mm (section 11). Cela remplace les mentions de 2 couches ci-dessus.
 Je n'ai pas de MCP KiCad : ne génère pas de PCB routé. Commence par l'Étape 5 (firmware Arduino-ESP32 3.x sous PlatformIO)
 en respectant l'attribution des GPIO du document étape 3, section 3, et la correction de dérive par la NTC.
 ```

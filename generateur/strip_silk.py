@@ -13,10 +13,11 @@ for i,fp in enumerate(tree):
         ref=None
         for y in fp:
             if isinstance(y,list) and len(y)>2 and y[0]=='fp_text' and val(y[1])=='reference': ref=val(y[2])
-        if ref and re.match(r'(R|C|Q)\d+$',ref):
+        if ref and (re.match(r'(R|C|Q)\d+$',ref) or ref in ('D1','J11')):
             kept=[]
             for y in fp:
                 if isinstance(y,list) and y and y[0] in ('fp_line','fp_poly','fp_circle','fp_arc','fp_rect') and layer_of(y) in ('F.SilkS','B.SilkS'): n+=1; continue
+                if ref in ('D1','J11') and isinstance(y,list) and y and y[0]=='fp_text' and val(y[1])=='user' and layer_of(y) in ('F.SilkS','B.SilkS'): n+=1; continue
                 kept.append(y)
             tree[i]=kept
 def pretty(x,d=0):

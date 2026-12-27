@@ -2,3 +2,8 @@
 kicad/.history/
 __pycache__/
 *.pyc
+
+# Outils locaux et artefacts de vérification (non versionnés)
+KiCAD-MCP-Server/
+kicad/*_drc_violations.json
+.pio/
